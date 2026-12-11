@@ -1,0 +1,574 @@
+{
+  "mode": "pipeline",
+  "k": 5,
+  "n_questions": 24,
+  "n_answered": 17,
+  "latency": {
+    "retrieval_ms": {
+      "mean": 721.047,
+      "median": 33.2635,
+      "p95": 191.2323,
+      "n": 17
+    },
+    "llm_ms": {
+      "mean": 1315.2643,
+      "median": 950.4269,
+      "p95": 3216.5285,
+      "n": 17
+    },
+    "ttft_ms": {
+      "mean": 2001.5688,
+      "median": 875.2751,
+      "p95": 3599.4662,
+      "n": 17
+    },
+    "total_ms": {
+      "mean": 2277.3965,
+      "median": 1207.618,
+      "p95": 3805.2052,
+      "n": 17
+    },
+    "cost_usd": {
+      "mean": 0.0007,
+      "median": 0.0007,
+      "p95": 0.0008,
+      "n": 17
+    }
+  },
+  "judge": "gemini:gemini-3.5-flash-lite",
+  "metrics": {
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.8677,
+    "context_precision": 0.5678,
+    "context_recall": 0.6818
+  },
+  "rows": [
+    {
+      "id": "q01",
+      "question": "What are the two memory components of the RAG model of Lewis et al., and how do RAG-Sequence and RAG-Token differ?",
+      "reference": "RAG combines a pre-trained seq2seq generator (BART), which is parametric memory, with a non-parametric memory: a dense vector index of Wikipedia accessed by a neural retriever (DPR). RAG-Sequence conditions the whole generated sequence on the same retrieved document, while RAG-Token can draw on a different retrieved document for each generated token.",
+      "source_arxiv_id": "2005.11401",
+      "response": "The RAG model combines parametric and non-parametric memory [S5]. The RAG-Sequence model uses the same retrieved document to predict the complete target sequence, treating the document as a single latent variable [S1]. In contrast, the RAG-Token model can predict each target token based on a different retrieved document [S1].",
+      "contexts": [
+        "by\u03b8 that generates a current token based on a context of the previousi\u2212 1 tokensy1:i\u22121, the original\ninputx and a retrieved passagez.\nTo train the retriever and generator end-to-end, we treat the retrieved document as a latent variable.\nWe propose two models that marginalize over the latent documents in different ways to produce a\ndistribution over generated text. In one approach, RAG-Sequence, the model uses the same document\nto predict each target token. The second approach, RAG-Token, can predict each target token based\non a different document. In the following, we formally introduce both models and then describe the\np\u03b7 andp\u03b8 components, as well as the training and decoding procedure.\n2.1 Models\nRAG-Sequence Model The RAG-Sequence model uses the same retrieved document to generate\nthe complete sequence. Technically, it treats the retrieved document as a single latent variable that\nis marginalized to get the seq2seq probability p(y|x) via a top-K approximation. Concretely, the",
+        "2\nFig. 1. Technology tree of RAG research. The stages of involving RAG mainly include pre-training, fine-tuning, and inference. With the emergence of LLMs,\nresearch on RAG initially focused on leveraging the powerful in context learning abilities of LLMs, primarily concentrating on the inference stage. Subsequent\nresearch has delved deeper, gradually integrating more with the fine-tuning of LLMs. Researchers have also been exploring ways to enhance language models\nin the pre-training stage through retrieval-augmented techniques.\nadvanced RAG, and modular RAG. This review contextualizes the broader scope of RAG research within the\nlandscape of LLMs.\n\u2022 We identify and discuss the central technologies integral\nto the RAG process, specifically focusing on the aspects\nof \u201cRetrieval\u201d, \u201cGeneration\u201d and \u201cAugmentation\u201d, and\ndelve into their synergies, elucidating how these components intricately collaborate to form a cohesive and\neffective RAG framework.",
+        "becoming prevalent, supporting both sequential processing and\nintegrated end-to-end training across its components. Despite\nits distinctiveness, Modular RAG builds upon the foundational\nprinciples of Advanced and Naive RAG, illustrating a progression and refinement within the RAG family.\n1) New Modules: The Modular RAG framework introduces\nadditional specialized components to enhance retrieval and\nprocessing capabilities. The Search module adapts to specific scenarios, enabling direct searches across various data\nsources like search engines, databases, and knowledge graphs,\nusing LLM-generated code and query languages [15]. RAG-\nFusion addresses traditional search limitations by employing\na multi-query strategy that expands user queries into diverse\nperspectives, utilizing parallel vector searches and intelligent\nre-ranking to uncover both explicit and transformative knowledge [16]. The Memory module leverages the LLM\u2019s memory\nto guide retrieval, creating an unbounded memory pool that",
+        "found that people prefer RAG\u2019s generation over purely parametric BART, \ufb01nding RAG more factual\nand speci\ufb01c. We conducted an thorough investigation of the learned retrieval component, validating\nits effectiveness, and we illustrated how the retrieval index can be hot-swapped to update the model\nwithout requiring any retraining. In future work, it may be fruitful to investigate if the two components\ncan be jointly pre-trained from scratch, either with a denoising objective similar to BART or some\nanother objective. Our work opens up new research directions on how parametric and non-parametric\nmemories interact and how to most effectively combine them, showing promise in being applied to a\nwide variety of NLP tasks.\n9",
+        "approaches, where a similar training input-output pair is retrieved for a given input, and then edited\nto provide a \ufb01nal output. These approaches have proved successful in a number of domains including\nMachine Translation [ 18, 22] and Semantic Parsing [21]. Our approach does have several differences,\nincluding less of emphasis on lightly editing a retrieved item, but on aggregating content from several\npieces of retrieved content, as well as learning latent retrieval, and retrieving evidence documents\nrather than related training pairs. This said, RAG techniques may work well in these settings, and\ncould represent promising future work.\n6 Discussion\nIn this work, we presented hybrid generation models with access to parametric and non-parametric\nmemory. We showed that our RAG models obtain state of the art results on open-domain QA. We\nfound that people prefer RAG\u2019s generation over purely parametric BART, \ufb01nding RAG more factual"
+      ],
+      "chunk_ids": [
+        "2005.11401:p3:c0",
+        "2312.10997:p2:c0",
+        "2312.10997:p4:c3",
+        "2005.11401:p9:c4",
+        "2005.11401:p9:c3"
+      ],
+      "model": "gemini:gemini-3.5-flash-lite",
+      "retrieval_ms": 11371.359374999884,
+      "llm_ms": 788.5764590027975,
+      "ttft_ms": 13820.515208004508,
+      "total_ms": 13949.940541002434,
+      "cost_usd": 0.00055,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8759440263232827,
+      "context_precision": 0.0,
+      "context_recall": 0.5
+    },
+    {
+      "id": "q02",
+      "question": "What do the reflection tokens in Self-RAG do?",
+      "reference": "Self-RAG trains a language model to generate special reflection tokens: a Retrieve token that decides whether retrieval is needed on demand, and critique tokens (such as IsRel, IsSup and IsUse) that assess whether retrieved passages are relevant, whether the output is supported by them, and how useful the response is.",
+      "source_arxiv_id": "2310.11511",
+      "response": "In Self-RAG, reflection tokens allow the model to introspect its outputs and are categorized into two main varieties: \u201cretrieve\u201d and \u201ccritic\u201d [S3]. The model uses reflection tokens to determine on demand when retrieval is necessary, evaluate the relevance of retrieved passages, and critique its own generated text regarding factuality and overall quality [S1, S3, S5]. Furthermore, leveraging reflection tokens at test time through a weighted linear sum enables the tailoring of model behaviors, allowing users to customize preferences and balance trade-offs such as citation precision and completeness [S1, S3, S4].",
+      "contexts": [
+        "consistent with Menick et al. (2022). Human annotators also find ISREL and ISSUP reflection token\npredictions are mostly aligned with their assessments. Appendix Table 6 shows several annotated\nexamples and explanations on assessments.\n6 C ONCLUSION\nThis work introduces SELF -RAG, a new framework to enhance the quality and factuality of LLMs\nthrough retrieval on demand and self-reflection. SELF -R AG trains an LM to learn to retrieve, generate,\nand critique text passages and its own generation by predicting the next tokens from its original\nvocabulary as well as newly added special tokens, called reflection tokens.SELF -R AG further enables\nthe tailoring of LM behaviors at test time by leveraging reflection tokens. Our holistic evaluations on\nsix tasks using multiple metrics demonstrate that SELF -RAG significantly outperforms LLMs with\nmore parameters or with conventional retrieval-augmented generation approaches.\n10",
+        "to enhance overall generation quality, factuality, and verifiability.\nconsistently retrieves a fixed number of documents for generation regardless of the retrieval necessity\n(e.g., the bottom figure example does not require factual knowledge) and never second visits the\ngeneration quality. Moreover, SELF -RAG provides citations for each segment with its self-assessment\nof whether the output is supported by the passage, leading to easier fact verification.\nSELF -RAG trains an arbitrary LM to generate text with reflection tokens by unifying them as the\nnext token prediction from the expanded model vocabulary. We train our generator LM on a diverse\ncollection of text interleaved with reflection tokens and retrieved passages. Reflection tokens, inspired\nby reward models used in reinforcement learning (Ziegler et al., 2019; Ouyang et al., 2022), are\ninserted offline into the original corpus by a trained critic model. This eliminates the need to host a",
+        "12\nprobability of generated terms [24]. When the probability falls\nbelow a certain threshold would activates the retrieval system\nto collect relevant information, thus optimizing the retrieval\ncycle. Self-RAG [25] introduces \u201creflection tokens\u201d that allow\nthe model to introspect its outputs. These tokens come in\ntwo varieties: \u201cretrieve\u201d and \u201ccritic\u201d. The model autonomously\ndecides when to activate retrieval, or alternatively, a predefined\nthreshold may trigger the process. During retrieval, the generator conducts a fragment-level beam search across multiple\nparagraphs to derive the most coherent sequence. Critic scores\nare used to update the subdivision scores, with the flexibility\nto adjust these weights during inference, tailoring the model\u2019s\nbehavior. Self-RAG\u2019s design obviates the need for additional\nclassifiers or reliance on Natural Language Inference (NLI)\nmodels, thus streamlining the decision-making process for\nwhen to engage retrieval mechanisms and improving the",
+        "us to (1) flexibly adjust retrieval frequency for different downstream applications and (2) customize\nmodels\u2019 behaviors to user preferences by leveraging reflection tokens through segment-level beam\nsearch using the weighted linear sum of the reflection token probabilities as segment score.\nEmpirical results on six tasks, including reasoning and long-form generation, demonstrate that SELF -\nRAG significantly outperforms pre-trained and instruction-tuned LLMs that have more parameters and\nwidely adopted RAG approaches with higher citation accuracy. In particular, SELF -RAG outperforms\nretrieval-augmented ChatGPT on four tasks, Llama2-chat (Touvron et al., 2023) and Alpaca (Dubois\net al., 2023) on all tasks. Our analysis demonstrates the effectiveness of training and inference with\nreflection tokens for overall performance improvements as well as test-time model customizations\n(e.g., balancing the trade-off between citation previsions and completeness).\n2 R ELATED WORK",
+        "given an input prompt and preceding generations, SELF -RAG first determines if augmenting the\ncontinued generation with retrieved passages would be helpful. If so, it outputs a retrieval token that\ncalls a retriever model on demand (Step 1). Subsequently,SELF -RAG concurrently processes multiple\nretrieved passages, evaluating their relevance and thengenerating corresponding task outputs (Step\n2). It then generates critique tokens to criticize its own output and choose best one (Step 3) in terms\nof factuality and overall quality. This process differs from conventional RAG (Figure 1 left), which\n1Our code and trained models are available at https://selfrag.github.io/.\n1\narXiv:2310.11511v1 [cs.CL] 17 Oct 2023"
+      ],
+      "chunk_ids": [
+        "2310.11511:p10:c4",
+        "2310.11511:p2:c2",
+        "2312.10997:p12:c0",
+        "2310.11511:p2:c4",
+        "2310.11511:p1:c4"
+      ],
+      "model": "gemini:gemini-3.5-flash-lite",
+      "retrieval_ms": 54.457749996799976,
+      "llm_ms": 1093.7227079994045,
+      "ttft_ms": 785.0286250031786,
+      "total_ms": 1226.7294580015005,
+      "cost_usd": 0.000689,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.9563698661668388,
+      "context_precision": 0.7555555555303703,
+      "context_recall": 1.0
+    },
+    {
+      "id": "q03",
+      "question": "What problem does Corrective Retrieval Augmented Generation (CRAG) address and how?",
+      "reference": "CRAG addresses the failure of RAG when the retriever returns inaccurate or irrelevant documents. A lightweight retrieval evaluator scores document quality and triggers one of three actions (correct, incorrect, ambiguous), uses large-scale web search to augment or replace poor retrieval, and applies a decompose-then-recompose algorithm to filter out irrelevant content.",
+      "source_arxiv_id": "2401.15884",
+      "response": "CRAG addresses the issue of hallucinations caused by inaccurate or irrelevant information returned by conventional retrievers, which indiscriminately incorporate retrieved documents [S2, S4]. To solve this, CRAG introduces a lightweight retrieval evaluator that assesses the overall quality and relevance of retrieved documents for a query and quantifies a confidence degree [S3, S5]. Based on this confidence, it discriminately triggers one of three knowledge retrieval actions: Correct, Incorrect, or Ambiguous [S1, S3]. For the \"Incorrect\" and \"Ambiguous\" actions, large-scale web searches are integrated as a strategic extension to broaden the information spectrum [S3, S5]. Additionally, CRAG uses a decompose-then-recompose algorithm to filter out irrelevant text and selectively focus on key information within the retrieved documents [S5].",
+      "contexts": [
+        "Augmented Generation is proposed to improve the\nrobustness of generation. Essentially, a lightweight\nretrieval evaluator is to estimate and trigger three\nknowledge retrieval actions discriminately. With\nthe further leverage of web search and optimized\nknowledge utilization, CRAG has significantly\nimproved the ability of automatic self-correction\nand efficient utilization of retrieved documents.\nExperiments extensively demonstrate its adaptability to RAG-based approaches as well as generalizability across short- and long-form generation\ntasks. While we primarily proposed to improve the\nRAG framework from a corrective perspective and\nCRAG can be seamlessly coupled with various\nRAG-based approaches, fine-tuning an external\nretrieval evaluator is inevitable. How to eliminate\nthis external evaluator and equip LLMs with better\nretrieval evaluation capabilities will be our future\nwork.\nReferences",
+        "a substantial amount of irrelevant information,\nimpeding the models from acquiring accurate\nknowledge and potentially misleading them, resulting in issues such as hallucinations (Zhang et al.,\n2023b). However, most conventional RAG approaches indiscriminately incorporate the retrieved\ndocuments, regardless of whether these documents\nare relevant or not (Rony et al., 2022). Furthermore,\ncurrent methods mostly treat complete documents\nas reference knowledge both during retrieval and\nutilization. But a considerable portion of the text\nwithin these retrieved documents is often nonessential for generation, which should not have\nbeen equally referred to and involved in RAG.\nOn account of the above issues, this paper\nparticularly studies the scenarios where\nthe retriever returns inaccurate results. A\nmethod named Corrective Retrieval-Augmented\nGeneration ( CRAG ) is proposed to self-correct\nthe results of retriever and improve the utilization\nof documents for augmenting generation. A",
+        "Generation ( CRAG ) is proposed to self-correct\nthe results of retriever and improve the utilization\nof documents for augmenting generation. A\nlightweight retrieval evaluator is designed to\nassess the overall quality of retrieved documents\nfor a query. This serves as a crucial component\nin RAG, contributing to informative generation\nby reviewing and evaluating the relevance\nand reliability of the retrieved documents. A\nconfidence degree is quantified based on which\ndifferent knowledge retrieval actions of {Correct,\nIncorrect, Ambiguous} can be triggered. For the\nlatter two actions, large-scale web searches (Piktus\net al., 2021; Komeili et al., 2022) are integrated as\na strategic extension, since retrieval from static\nand limited corpora can only return sub-optimal\ndocuments in terms of scope and diversity. This\naugmentation is implemented to broaden the\nspectrum of retrieved information, harnessing\nthe expansive and dynamic nature of the web",
+        "Corrective Retrieval Augmented Generation\nShi-Qi Yan1*, Jia-Chen Gu2*, Yun Zhu3, Zhen-Hua Ling1\n1National Engineering Research Center of Speech and Language Information Processing,\nUniversity of Science and Technology of China, Hefei, China\n2Department of Computer Science, University of California, Los Angeles\n3Google DeepMind\nyansiki@mail.ustc.edu.cn, gujc@ucla.edu, yunzhu@google.com, zhling@ustc.edu.cn\nAbstract\nLarge language models (LLMs) inevitably\nexhibit hallucinations since the accuracy of\ngenerated texts cannot be secured solely by\nthe parametric knowledge they encapsulate. Although retrieval-augmented generation (RAG)\nis a practicable complement to LLMs, it relies\nheavily on the relevance of retrieved documents, raising concerns about how the model\nbehaves if retrieval goes wrong. To this end, we\npropose the Corrective Retrieval Augmented\nGeneration (CRAG ) to improve the robustness\nof generation. Specifically, a lightweight\nretrieval evaluator is designed to assess the",
+        "Generation (CRAG ) to improve the robustness\nof generation. Specifically, a lightweight\nretrieval evaluator is designed to assess the\noverall quality of retrieved documents for a\nquery, returning a confidence degree based\non which different knowledge retrieval actions can be triggered. Since retrieval from\nstatic and limited corpora can only return suboptimal documents, large-scale web searches\nare utilized as an extension for augmenting the\nretrieval results. Besides, a decompose-thenrecompose algorithm is designed for retrieved\ndocuments to selectively focus on key information and filter out irrelevant information in\nthem. CRAG is plug-and-play and can be\nseamlessly coupled with various RAG-based\napproaches. Experiments on four datasets\ncovering short- and long-form generation tasks\nshow that CRAG can significantly improve the\nperformance of RAG-based approaches. 1\n1 Introduction\nLarge language models (LLMs) have attracted"
+      ],
+      "chunk_ids": [
+        "2401.15884:p10:c3",
+        "2401.15884:p2:c0",
+        "2401.15884:p2:c1",
+        "2401.15884:p1:c0",
+        "2401.15884:p1:c1"
+      ],
+      "model": "gemini:gemini-3.5-flash-lite",
+      "retrieval_ms": 32.32004199526273,
+      "llm_ms": 991.5410829999018,
+      "ttft_ms": 715.8630420017289,
+      "total_ms": 1154.1096669971012,
+      "cost_usd": 0.000787,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.7154098077034668,
+      "context_precision": 0.36666666664833336,
+      "context_recall": 1.0
+    },
+    {
+      "id": "q04",
+      "question": "What does the 'Lost in the Middle' paper find about how language models use long contexts?",
+      "reference": "Performance is typically highest when the relevant information appears at the beginning or end of the input context and degrades significantly when the model must use information in the middle of a long context, giving a U-shaped performance curve.",
+      "source_arxiv_id": "2307.03172",
+      "response": "The \"Lost in the Middle\" paper finds that language model performance degrades significantly when the position of relevant information changes within long input contexts, indicating that models do not robustly use information across their entire context [S1, S3]. Specifically, performance is typically highest when the relevant information is placed at the beginning or the end of the input context [S1, S4]. Conversely, performance is often lowest when models must access and use information located in the middle of long input contexts, a trend that holds true even for models explicitly designed to handle long contexts [S3, S4].",
+      "contexts": [
+        "Lost in the Middle: How Language Models Use Long Contexts\nNelson F . Liu1\u2217 Kevin Lin2 John Hewitt1 Ashwin Paranjape3\nMichele Bevilacqua3 Fabio Petroni3 Percy Liang1\n1Stanford University 2University of California, Berkeley 3Samaya AI\nnfliu@cs.stanford.edu\nAbstract\nWhile recent language models have the ability to take long contexts as input, relatively\nlittle is known about how well they use\nlonger context. We analyze the performance\nof language models on two tasks that require\nidentifying relevant information in their input contexts: multi-document question answering and key-value retrieval. We find that\nperformance can degrade significantly when\nchanging the position of relevant information, indicating that current language models\ndo not robustly make use of information in\nlong input contexts. In particular, we observe\nthat performance is often highest when relevant information occurs at the beginning or\nend of the input context, and significantly",
+        "2023; Rubin and Berant, 2023, inter alia ) have\nresulted in language models with larger context\nwindows (e.g., 4096, 32K, and even 100K tokens),\nbut it remains unclear how these extended-context\nlanguage models make use of their input contexts\nwhen performing downstream tasks.\nWe empirically investigate this question via\ncontrolled experiments with a variety of state-ofthe-art open (MPT-30B-Instruct, LongChat-13B\n(16K)) and closed (OpenAI\u2019s GPT-3.5-Turbo and\nAnthropic\u2019s Claude-1.3) language models in settings that require accessing and using information\nwithin an input context. In particular, our experiments make controlled changes to the input context\nsize and the position of the relevant information\nwithin the input context and study their effects on\nlanguage model performance. If language models\ncan robustly use information within long input contexts, then their performance should be minimally\naffected by the position of the relevant information\nin the input context.",
+        "ory. Observing a serial-position-like effect in language models is perhaps surprising, since the selfattention mechanisms underlying Transformer language models is technically equally capable of retrieving any token from their contexts.\n7 Conclusion\nWe empirically study how language models use\nlong input contexts via a series of controlled experiments. We show that language model performance degrades significantly when changing the\nposition of relevant information, indicating that\nmodels struggle to robustly access and use information in long input contexts. In particular, performance is often lowest when models must use\ninformation in the middle of long input contexts.\nWe conduct a preliminary investigation of the role\nof (i) model architecture, (ii) query-aware contextualization, and (iii) instruction fine-tuning to better\nunderstand how they affect how language models\nuse context. Finally, we conclude with a practical case study of open-domain question answering,",
+        "that performance is often highest when relevant information occurs at the beginning or\nend of the input context, and significantly\ndegrades when models must access relevant\ninformation in the middle of long contexts,\neven for explicitly long-context models. Our\nanalysis provides a better understanding of\nhow language models use their input context\nand provides new evaluation protocols for\nfuture long-context language models.\n1 Introduction\nLanguage models have become an important and\nflexible building block in a variety of user-facing\nlanguage technologies, including conversational\ninterfaces, search and summarization, and collaborative writing (Shuster et al., 2022; Thoppilan et al.,\n2022; Lee et al., 2022, inter alia). These models\nperform downstream tasks primarily via prompting:\nall relevant task specification and data to process is\nformatted as a textual input context, and the model\nreturns a generated text completion. These input",
+        "models must retrieve from the middle of the input context.\nplaced at the start of the input context, LongChat-\n13B (16K) tends to generate code to retrieve the\nkey, rather than outputting the value directly.\n4 Why Are Language Models Not Robust\nto Changes in the Position of Relevant\nInformation?\nOur multi-document question answering and keyvalue retrieval results show that language models\nstruggle to robustly access and use information in\nlong input contexts, since performance degrades\nsignificantly when changing the position of relevant information. To better understand why, we perform some preliminary investigations into the role\nof model architecture (decoder-only vs. encoderdecoder), query-aware contextualization, and instruction fine-tuning.\n4.1 Effect of Model Architecture\nThe open models we evaluated are all decoder-only\nmodels\u2014at each timestep, they may only attend\nto prior tokens. To better understand the potential effects of model architecture on how language"
+      ],
+      "chunk_ids": [
+        "2307.03172:p1:c0",
+        "2307.03172:p2:c0",
+        "2307.03172:p11:c0",
+        "2307.03172:p1:c1",
+        "2307.03172:p7:c1"
+      ],
+      "model": "gemini:gemini-3.5-flash-lite",
+      "retrieval_ms": 23.721874997136183,
+      "llm_ms": 950.4269169992767,
+      "ttft_ms": 640.4689580012928,
+      "total_ms": 1055.9668330024579,
+      "cost_usd": 0.000687,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8583032395566782,
+      "context_precision": 0.8055555555287036,
+      "context_recall": 1.0
+    },
+    {
+      "id": "q05",
+      "question": "How does HyDE (Hypothetical Document Embeddings) perform dense retrieval without relevance labels?",
+      "reference": "HyDE asks an instruction-following language model to generate a hypothetical document that answers the query, then encodes that document with an unsupervised contrastively trained encoder (Contriever) and retrieves real documents near it in embedding space; the encoder's bottleneck filters out hallucinated details.",
+      "source_arxiv_id": "2212.10496",
+      "response": "HyDE performs dense retrieval without relevance labels by first using an instruction-following language model (such as InstructGPT) to generate a hypothetical document based on a query [S3, S4]. Although this generated document may contain false details, it successfully captures relevance patterns [S1, S4]. Next, an unsupervised contrastively learned encoder (like Contriever) encodes the document into an embedding vector, which filters out incorrect details through its dense bottleneck [S1, S3]. This vector is then used to find and retrieve similar real documents from the corpus based on vector similarity [S1, S3].",
+      "contexts": [
+        "and may contain false details. Then, an unsupervised contrastively learned encoder (e.g.\nContriever) encodes the document into an\nembedding vector. This vector identi\ufb01es a\nneighborhood in the corpus embedding space,\nwhere similar real documents are retrieved\nbased on vector similarity. This second step\nground the generated document to the actual\ncorpus, with the encoder\u2019s dense bottleneck\n\ufb01ltering out the incorrect details. Our experiments show that HyDE signi\ufb01cantly outperforms the state-of-the-art unsupervised dense\nretriever Contriever and shows strong performance comparable to \ufb01ne-tuned retrievers,\nacross various tasks (e.g. web search, QA, fact\nveri\ufb01cation) and languages (e.g. sw, ko, ja).1\n1 Introduction\nDense retrieval (Lee et al., 2019; Karpukhin et al.,\n2020), the method of retrieving documents using\nsemantic embedding similarities, has been shown\nsuccessful across tasks like web search, question",
+        "can be delegated to the more powerful and \ufb02exible LLM. As a consequence, the need for relevance labels is removed. We are excited to see\nhow this can be generalized further to more sophisticated tasks like multi-hop retrieval/QA and\nconversational search.\nWe argueHyDE is also of practical use though not\nnecessarily over the entire lifespan of a search system. At the very beginning of the life of the search\nsystem, serving queries using HyDE offers performance comparable to a \ufb01ne-tuned model, which\nno other relevance-free model can offer. As the\nsearch log grows, a supervised dense retriever can\nbe gradually rolled out. As the dense retriever\ngrows stronger, more queries will be routed to it,\nwith only less common and emerging ones going\nto HyDE backend.\nReferences\nAkari Asai, Timo Schick, Patrick Lewis, Xilun Chen,\nGautier Izacard, Sebastian Riedel, Hannaneh Hajishirzi, and Wen-tau Yih. 2022. Task-aware retrieval with instructions.\nPayal Bajaj, Daniel Campos, Nick Craswell, Li Deng,",
+        "Here, we expect the encoder\u2019s dense bottleneck\nto serve a lossy compressor, where the extra\n(hallucinated) details are \ufb01ltered out from the\nembedding. We use this vector to search against\nthe corpus embeddings. The most similar real\ndocuments are retrieved and returned. The retrieval\nleverages document-document similarity encoded\nin the inner-product during contrastive training.\nNote that, interestingly, with HyDE factorization,\nthe query-document similarity score is no longer\nexplicitly modeled nor computed. Instead, the\nretrieval task is cast into two NLU and NLG tasks.\nHyDE appears unsupervised. No model is trained\nin HyDE: both the generative model and the contrastive encoder remain intact. Supervision signals\nwere only involved in instruction learning of our\nbackbone LLM.\nIn our experiments, we showHyDE using Instruct-\nGPT (Ouyang et al., 2022) and Contriever (Izacard",
+        "Precise Zero-Shot Dense Retrieval without Relevance Labels\nLuyu Gao\u2217\u2020 Xueguang Ma\u2217\u2021 Jimmy Lin\u2021 Jamie Callan\u2020\n\u2020Language Technologies Institute, Carnegie Mellon University\n\u2021David R. Cheriton School of Computer Science, University of Waterloo\n{luyug, callan}@cs.cmu.edu, {x93ma, jimmylin}@uwaterloo.ca\nAbstract\nWhile dense retrieval has been shown effective and ef\ufb01cient across tasks and languages,\nit remains dif\ufb01cult to create effective fully\nzero-shot dense retrieval systems when no relevance label is available. In this paper, we\nrecognize the dif\ufb01culty of zero-shot learning\nand encoding relevance. Instead, we propose to pivot through Hypothetical Document\nEmbeddings (HyDE). Given a query, HyDE \ufb01rst\nzero-shot instructs an instruction-following\nlanguage model (e.g. InstructGPT) to generate a hypothetical document. The document captures relevance patterns but is unreal\nand may contain false details. Then, an unsupervised contrastively learned encoder (e.g.",
+        "ment. Dense retrievers consider vector similarities\nwhile self-attentive re-rankers regression scores. In\ncomparison, the concept of relevance in HyDE is\ncaptured by an NLG model and the language generation process. We demonstrate in many cases,HyDE\ncan be as effective as dense retrievers that learn to\nmodel numerical relevance scores. So, is numerical relevance just a statistical artifact of language\nunderstanding? Will a weak retriever theoretically\nsuf\ufb01ce as the NLU & NLG models rapidly become\nstronger? Rushing to conclusions is not smart;\nmore works need to be done to get answers. With\nthis paper, we just want to raise these questions.\nConcretely in this paper, we introduce a new\nparadigm of interactions between LLM and dense\nencoder/retriever. We demonstrate (part of) relevance modeling and instruction understanding\ncan be delegated to the more powerful and \ufb02exible LLM. As a consequence, the need for relevance labels is removed. We are excited to see"
+      ],
+      "chunk_ids": [
+        "2212.10496:p1:c1",
+        "2212.10496:p7:c1",
+        "2212.10496:p2:c2",
+        "2212.10496:p1:c0",
+        "2212.10496:p7:c0"
+      ],
+      "model": "gemini:gemini-3.5-flash-lite",
+      "retrieval_ms": 27.75524999742629,
+      "llm_ms": 984.1086669985089,
+      "ttft_ms": 837.6893750028103,
+      "total_ms": 1086.948999996821,
+      "cost_usd": 0.000722,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.9460018356216455,
+      "context_precision": 0.7499999999625,
+      "context_recall": 1.0
+    },
+    {
+      "id": "q06",
+      "question": "Which evaluation dimensions does the original RAGAS paper propose for RAG pipelines?",
+      "reference": "RAGAS proposes reference-free metrics for RAG evaluation: faithfulness (the answer is grounded in the retrieved context), answer relevance (the answer addresses the question), and context relevance (the retrieved context is focused and contains little irrelevant information).",
+      "source_arxiv_id": "2309.15217",
+      "response": "Based on the provided text, the original RAGAS paper notes that evaluating RAG architectures is challenging because there are several dimensions to consider: the ability of the retrieval system to identify relevant and focused context passages, and the ability of the LLM to exploit such passages [S1].",
+      "contexts": [
+        "Ragas: Automated Evaluation of Retrieval Augmented Generation\nShahul Es\u2020, Jithin James \u2020, Luis Espinosa-Anke \u2217\u2662, Steven Schockaert \u2217\n\u2020Exploding Gradients\n\u2217CardiffNLP, Cardiff University, United Kingdom\n\u2662AMPLYFI, United Kingdom\nshahules786@gmail.com,jamesjithin97@gmail.com\n{espinosa-ankel,schockaerts1}@cardiff.ac.uk\nAbstract\nWe introduce Ragas (Retrieval Augmented\nGeneration Assessment), a framework for\nreference-free evaluation of Retrieval Augmented Generation (RAG) pipelines. RAG\nsystems are composed of a retrieval and an\nLLM based generation module, and provide\nLLMs with knowledge from a reference textual\ndatabase, which enables them to act as a natural language layer between a user and textual\ndatabases, reducing the risk of hallucinations.\nEvaluating RAG architectures is, however, challenging because there are several dimensions to\nconsider: the ability of the retrieval system to\nidentify relevant and focused context passages,\nthe ability of the LLM to exploit such passages",
+        "BertScore\nRAGQuestEval\n\u2020 represents a benchmark, and \u2021 represents a tool. * denotes customized quantitative metrics, which deviate from traditional\nmetrics. Readers are encouraged to consult pertinent literature for the specific quantification formulas associated with these\nmetrics, as required.\nand non-parameterized advantages are areas ripe for exploration [27]. Another trend is to introduce SLMs with specific\nfunctionalities into RAG and fine-tuned by the results of RAG\nsystem. For example, CRAG [67] trains a lightweight retrieval\nevaluator to assess the overall quality of the retrieved documents for a query and triggers different knowledge retrieval\nactions based on confidence levels.\nD. Scaling laws of RAG\nEnd-to-end RAG models and pre-trained models based\non RAG are still one of the focuses of current researchers [173].The parameters of these models are one of\nthe key factors.While scaling laws [174] are established for\nLLMs, their applicability to RAG remains uncertain. Initial",
+        "of research dedicated to evaluating the distinct characteristics\nof RAG models.The main evaluation objectives include:\nRetrieval Quality. Evaluating the retrieval quality is crucial\nfor determining the effectiveness of the context sourced by\nthe retriever component. Standard metrics from the domains\nof search engines, recommendation systems, and information\nretrieval systems are employed to measure the performance of\nthe RAG retrieval module. Metrics such as Hit Rate, MRR, and\nNDCG are commonly utilized for this purpose [161], [162].\nGeneration Quality . The assessment of generation quality\ncenters on the generator\u2019s capacity to synthesize coherent and\nrelevant answers from the retrieved context. This evaluation\ncan be categorized based on the content\u2019s objectives: unlabeled\nand labeled content. For unlabeled content, the evaluation\nencompasses the faithfulness, relevance, and non-harmfulness\nof the generated answers. In contrast, for labeled content,",
+        "models, thus streamlining the decision-making process for\nwhen to engage retrieval mechanisms and improving the\nmodel\u2019s autonomous judgment capabilities in generating accurate responses.\nVI. T ASK AND EVALUATION\nThe rapid advancement and growing adoption of RAG\nin the field of NLP have propelled the evaluation of RAG\nmodels to the forefront of research in the LLMs community.\nThe primary objective of this evaluation is to comprehend\nand optimize the performance of RAG models across diverse\napplication scenarios.This chapter will mainly introduce the\nmain downstream tasks of RAG, datasets, and how to evaluate\nRAG systems.\nA. Downstream Task\nThe core task of RAG remains Question Answering (QA),\nincluding traditional single-hop/multi-hop QA, multiplechoice, domain-specific QA as well as long-form scenarios\nsuitable for RAG. In addition to QA, RAG is continuously\nbeing expanded into multiple downstream tasks, such as Information Extraction (IE), dialogue generation, code search, etc.",
+        "our approach uses the LLM to infer the potential users would use the RAG system and their use\ncases, which guide the generation of corpus-specific sensemaking queries.\n2.4 RAG evaluation criteria\nOur evaluation relies on the LLM to evaluate how well the RAG system answers the generated questions. Prior work has shown LLMs to be good evaluators of natural language generation, including work where LLMs evaluations were competitive with human evaluations (Wang et al., 2023a;\nZheng et al., 2024). Some prior work proposes criteria for having LLMs quantify the quality of\n3"
+      ],
+      "chunk_ids": [
+        "2309.15217:p1:c0",
+        "2312.10997:p15:c1",
+        "2312.10997:p12:c3",
+        "2312.10997:p12:c1",
+        "2404.16130:p3:c5"
+      ],
+      "model": "gemini:gemini-3.5-flash-lite",
+      "retrieval_ms": 23.9486249993206,
+      "llm_ms": 759.1953329974785,
+      "ttft_ms": 733.8591669977177,
+      "total_ms": 867.9342499963241,
+      "cost_usd": 0.000524,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.7716883940096152,
+      "context_precision": 0.0,
+      "context_recall": 0.0
+    },
+    {
+      "id": "q07",
+      "question": "What is the core idea of ReAct?",
+      "reference": "ReAct prompts language models to interleave reasoning traces and task-specific actions. Reasoning helps the model induce, track and update action plans and handle exceptions, while actions let it query external sources such as a Wikipedia API, which reduces hallucination and error propagation compared with chain-of-thought alone.",
+      "source_arxiv_id": "2210.03629",
+      "response": "The core idea of ReAct is to augment the agent's action space by combining it with the space of language, allowing the model to synergize reasoning and acting [S1]. In this augmented space, actions in the language space are referred to as thoughts or reasoning traces, which do not affect the external environment directly [S1]. Instead, these thoughts allow the agent to reason over the current context, compose useful information, and update the context to support future reasoning or actions [S1].",
+      "contexts": [
+        "The idea of ReAct is simple: we augment the agent\u2019s action space to \u02c6A =A\u222aL , whereL is the\nspace of language. An action \u02c6at\u2208L in the language space, which we will refer to as a thought or a\nreasoning trace, does not affect the external environment, thus leading to no observation feedback.\nInstead, a thought \u02c6at aims to compose useful information by reasoning over the current contextct,\nand update the contextct+1 = (ct, \u02c6at) to support future reasoning or acting. As shown in Figure 1,\nthere could be various types of useful thoughts, e.g. decomposing task goals and create action plans\n(2b, Act 1; 1d, Thought 1), injecting commonsense knowledge relevant to task solving (2b, Act 1),\nextracting important parts from observations (1d, Thought2, 4), track progress and transit action plans\n(2b, Act 8), handle exceptions and adjust action plans (1d, Thought 3), and so on.\nHowever, as the language spaceL is unlimited, learning in this augmented action space is dif\ufb01cult",
+        "Published as a conference paper at ICLR 2023\nappear sparsely in the most relevant positions of a trajectory, so we let the language model decide the\nasynchronous occurrence of thoughts and actions for itself.\nSince decision making and reasoning capabilities are integrated into a large language model, ReAct\nenjoys several unique features: A) Intuitive and easy to design : Designing ReAct prompts is\nstraightforward as human annotators just type down their thoughts in language on top of their actions\ntaken. No ad-hoc format choice, thought design, or example selection is used in this paper. We detail\nprompt design for each task in Sections 3 and 4. B) General and \ufb02exible: Due to the \ufb02exible thought\nspace and thought-action occurrence format, ReAct works for diverse tasks with distinct action\nspaces and reasoning needs, including but not limited to QA, fact veri\ufb01cation, text game, and web\nnavigation. C) Performant and robust: ReAct shows strong generalization to new task instances",
+        "additional sparse reasoning, ReAct achieves signi\ufb01cantly better performance, with an absolute 10%\nimprovement over the previous best success rate. By checking examples, we \ufb01nd that ReAct is more\nlikely to identify instruction-relevant products and options by reasoning to bridge the gap between\nnoisy observations and actions (e.g. \u201cFor \u2018space-saving ottoman bench for living room\u2019, the item\nhas options \u201839x18x18inch\u2019 and \u2018blue\u2019 and seems good to buy.\u201d). However, existing methods are\nstill far from the performance of expert humans (Table 4), who perform signi\ufb01cantly more product\nexplorations and query re-formulations that are still challenging for prompting-based methods.\nOn the value of internal reasoning vs. external feedback To our knowledge, ReAct is the \ufb01rst\ndemonstration of combined reasoning and action using an LLM applied to an interactive environment\nwithin a closed-loop system. Perhaps the closest prior work is Inner Monologue (IM), from Huang",
+        "navigation. C) Performant and robust: ReAct shows strong generalization to new task instances\nwhile learning solely from one to six in-context examples, consistently outperforming baselines with\nonly reasoning or acting across different domains. We also show in Section 3 additional bene\ufb01ts\nwhen \ufb01netuning is enabled, and in Section 4 how ReAct performance is robust to prompt selections.\nD) Human aligned and controllable: ReAct promises an interpretable sequential decision making\nand reasoning process where humans can easily inspect reasoning and factual correctness. Moreover,\nhumans can also control or correct the agent behavior on the go by thought editing, as shown in\nFigure 5 in Section 4.\n3 K NOWLEDGE -I NTENSIVE REASONING TASKS\nWe begin with knowledge-intensive reasoning tasks like multi-hop question answering and fact\nveri\ufb01cation. As shown in Figure 1(1d), by interacting with a Wikipedia API, ReAct is able to",
+        "and reinforcement learning instead of prompting.\nCombining Internal and External Knowledge As will be detail in Section 3.3, we observe that\nthe problem solving process demonstrated by ReAct is more factual and grounded, whereas CoT\nis more accurate in formulating reasoning structure but can easily suffer from hallucinated facts\nor thoughts. We therefore propose to incorporate ReAct and CoT-SC, and let the model decide\nwhen to switch to the other method based on the following heuristics: A) ReAct\u2192 CoT-SC: when\nReAct fails to return an answer within given steps, back off to CoT-SC. We set 7 and 5 steps for\nHotpotQA and FEVER respectively as we \ufb01nd more steps will not improve ReAct performance3.\nB) CoT-SC\u2192 ReAct: when the majority answer among n CoT-SC samples occurs less thann/2\ntimes (i.e. internal knowledge might not support the task con\ufb01dently), back off to ReAct.\nFinetuning Due to the challenge of manually annotating reasoning traces and actions at scale,"
+      ],
+      "chunk_ids": [
+        "2210.03629:p3:c4",
+        "2210.03629:p4:c0",
+        "2210.03629:p8:c2",
+        "2210.03629:p4:c1",
+        "2210.03629:p5:c2"
+      ],
+      "model": "gemini:gemini-3.5-flash-lite",
+      "retrieval_ms": 24.4444999989355,
+      "llm_ms": 873.5836250052671,
+      "ttft_ms": 757.1011670006556,
+      "total_ms": 1053.8195830013137,
+      "cost_usd": 0.000669,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.9257774144286306,
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0
+    },
+    {
+      "id": "q08",
+      "question": "How does Toolformer learn to use tools?",
+      "reference": "Toolformer is trained in a self-supervised way to decide which APIs to call, when to call them, what arguments to pass and how to incorporate results. It samples candidate API calls and keeps those that reduce the language modeling loss on future tokens; tools include a calculator, question answering system, search engines, a translation system and a calendar.",
+      "source_arxiv_id": "2302.04761",
+      "response": "Toolformer learns to use tools in a self-supervised way without requiring large amounts of human annotations or task-specific prompts [S1, S3]. It is trained to decide which APIs to call, when to call them, what arguments to pass, and how to incorporate the results into future token prediction, requiring only a handful of demonstrations for each API [S4].",
+      "contexts": [
+        "(e.g., Gao et al., 2022; Parisi et al., 2022), hindering a more widespread adoption of tool use in LMs.\nTherefore, we propose Toolformer, a model that\nlearns to use tools in a novel way, which ful\ufb01lls the\nfollowing desiderata:\n\u2022 The use of tools should be learned in a\nself-supervised way without requiring large\namounts of human annotations. This is imporarXiv:2302.04761v1 [cs.CL] 9 Feb 2023",
+        "approaches, additional information is always provided, regardless of whether it is helpful or not. In\ncontrast, Toolformer learns for itself to explicitly\nasks for the right information.\nTool Use Several approaches aim to equip LMs\nwith the ability to use external tools such as search\nengines (Komeili et al., 2022; Thoppilan et al.,\n2022; Lazaridou et al., 2022; Shuster et al., 2022;\nYao et al., 2022), web browsers (Nakano et al.,\n2021), calculators (Cobbe et al., 2021; Thoppilan\net al., 2022), translation systems (Thoppilan et al.,\n2022) and Python interpreters (Gao et al., 2022).\nThe way these models learn to use tools can roughly\nbe divided into two approaches: Either they rely on\nlarge amounts of human supervision (Komeili et al.,\n2022; Nakano et al., 2021; Thoppilan et al., 2022)\nor they work by prompting the language model in\na few-shot setup tailored towards a speci\ufb01c task\nwhere it is known a priori which tools needs to be\nused (Gao et al., 2022; Lazaridou et al., 2022; Yao",
+        "where it is known a priori which tools needs to be\nused (Gao et al., 2022; Lazaridou et al., 2022; Yao\net al., 2022). In contrast, the self-supervised nature\nof Toolformer enables it to learn how and when to\nuse tools without requiring a speci\ufb01c prompt that\nshows task-speci\ufb01c examples of how a tool could\nbe used. Perhaps most closely related to our work\nis TALM (Parisi et al., 2022), an approach that\nuses a similar self-supervised objective for teaching a model to use a calculator and a search engine,\nbut explores this only in settings where a model is\n\ufb01netuned for downstream tasks.\nBootstrapping The idea of using self-training\nand bootstrapping techniques to improve models\nhas been investigated in various contexts, ranging from word sense disambiguation (Yarowsky,\n1995), relation extraction (Brin, 1999; Agichtein\nand Gravano, 2000), parsing (McClosky et al.,\n2006; Reichart and Rappoport, 2007), sequence\ngeneration (He et al., 2020), few-shot text classi-",
+        "Toolformer: Language Models Can Teach Themselves to Use Tools\nTimo Schick Jane Dwivedi-Yu Roberto Dess\u00ec \u2020 Roberta Raileanu\nMaria Lomeli Luke Zettlemoyer Nicola Cancedda Thomas Scialom\nMeta AI Research \u2020Universitat Pompeu Fabra\nAbstract\nLanguage models (LMs) exhibit remarkable\nabilities to solve new tasks from just a few\nexamples or textual instructions, especially at\nscale. They also, paradoxically, struggle with\nbasic functionality, such as arithmetic or factual lookup, where much simpler and smaller\nmodels excel. In this paper, we show that\nLMs can teach themselves touse external tools\nvia simple APIs and achieve the best of both\nworlds. We introduce Toolformer, a model\ntrained to decide which APIs to call, when to\ncall them, what arguments to pass, and how to\nbest incorporate the results into future token\nprediction. This is done in a self-supervised\nway, requiring nothing more than a handful of\ndemonstrations for each API. We incorporate",
+        "[40; 41], agents can acquire knowledge about tools by utilizing zero-shot prompts that describe tool\nfunctionalities and parameters, or few-shot prompts that provide demonstrations of specific tool usage\nscenarios and corresponding methods [92; 326]. These learning approaches parallel human methods\nof learning by consulting tool manuals or observing others using tools [94]. A single tool is often\ninsufficient when facing complex tasks. Therefore, the agents should first decompose the complex\ntask into subtasks in an appropriate manner, and their understanding of tools play a significant role in\ntask decomposition.\nLearning to use tools. The methods for agents to learn to utilize tools primarily consist of learning\nfrom demonstrations and learning from feedback. This involves mimicking the behavior of human\nexperts [346; 347; 348], as well as understanding the consequences of their actions and making"
+      ],
+      "chunk_ids": [
+        "2302.04761:p1:c4",
+        "2302.04761:p10:c3",
+        "2302.04761:p10:c4",
+        "2302.04761:p1:c0",
+        "2309.07864:p20:c4"
+      ],
+      "model": "gemini:gemini-3.5-flash-lite",
+      "retrieval_ms": 25.664332999440376,
+      "llm_ms": 3216.5285000010044,
+      "ttft_ms": 3261.097582995717,
+      "total_ms": 3395.4947919992264,
+      "cost_usd": 0.000609,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.949003074063265,
+      "context_precision": 0.249999999975,
+      "context_recall": 0.5
+    },
+    {
+      "id": "q09",
+      "question": "How does Reflexion improve language agents without updating model weights?",
+      "reference": "Reflexion agents verbally reflect on task feedback signals and store the reflective text in an episodic memory buffer, which conditions the agent's decisions in later trials. This reinforcement through language, rather than weight updates, improved results, for example 91% pass@1 on HumanEval compared with 80% for GPT-4.",
+      "source_arxiv_id": "2303.11366",
+      "response": "Reflexion reinforces language agents not by updating weights, but instead by using linguistic feedback [S1]. The agents verbally reflect on task feedback signals and maintain their own reflective text in an episodic memory buffer [S1]. This approach parameterizes the policy as an agent's memory encoding paired with the LLM parameters, which induces better decision-making in subsequent trials [S1, S3].",
+      "contexts": [
+        "novel framework to reinforce language agents not by updating weights, but instead through linguistic feedback. Concretely, Reflexion agents verbally reflect\non task feedback signals, then maintain their own reflective text in an episodic\nmemory buffer to induce better decision-making in subsequent trials. Reflexion is\nflexible enough to incorporate various types (scalar values or free-form language)\nand sources (external or internally simulated) of feedback signals, and obtains\nsignificant improvements over a baseline agent across diverse tasks (sequential\ndecision-making, coding, language reasoning). For example, Reflexion achieves a\n91% pass@1 accuracy on the HumanEval coding benchmark, surpassing the previous state-of-the-art GPT-4 that achieves 80%. We also conduct ablation and analysis\nstudies using different feedback signals, feedback incorporation methods, and agent\ntypes, and provide insights into how they affect performance. We release all code,",
+        "Reflexion: Language Agents with\nVerbal Reinforcement Learning\nNoah Shinn\nNortheastern University\nnoahshinn024@gmail.com\nFederico Cassano\nNortheastern University\ncassano.f@northeastern.edu\nEdward Berman\nNortheastern University\nberman.ed@northeastern.edu\nAshwin Gopinath\nMassachusetts Institute of Technology\nagopi@mit.edu\nKarthik Narasimhan\nPrinceton University\nkarthikn@princeton.edu\nShunyu Yao\nPrinceton University\nshunyuy@princeton.edu\nAbstract\nLarge language models (LLMs) have been increasingly used to interact with external environments (e.g., games, compilers, APIs) as goal-driven agents. However,\nit remains challenging for these language agents to quickly and efficiently learn\nfrom trial-and-error as traditional reinforcement learning methods require extensive training samples and expensive model fine-tuning. We propose Reflexion, a",
+        "and (3) programming tasks to teach the agent to effectively use external tools such as compilers\nand interpreters. Across all three types of tasks, we observe Reflexion agents are better decisionmakers, reasoners, and programmers. More concretely, Reflexion agents improve on decision-making\nAlfWorld [24] tasks over strong baseline approaches by an absolute 22% in 12 iterative learning\nsteps, and on reasoning questions in HotPotQA [ 28] by 20%, and Python programming tasks on\nHumanEval [6] by as much as 11%.\nTo summarize, our contributions are the following:\n\u2022 We propose Reflexion, a new paradigm for \u2018verbal\u2018 reinforcement that parameterizes a\npolicy as an agent\u2019s memory encoding paired with a choice of LLM parameters.\n\u2022 We explore this emergent property of self-reflection in LLMs and empirically show that\nself-reflection is extremely useful to learn complex tasks over a handful of trials.\n\u2022 We introduce LeetcodeHardGym, a code-generation RL gym environment consisting of 40",
+        "[100] Shinn, N., F. Cassano, B. Labash, et al. Reflexion: Language agents with verbal reinforcement\nlearning. arXiv preprint arXiv:2303.11366, 2023.\n[101] Song, C. H., J. Wu, C. Washington, et al. Llm-planner: Few-shot grounded planning for\nembodied agents with large language models. CoRR, abs/2212.04088, 2022.\n[102] Aky\u00fcrek, A. F., E. Aky\u00fcrek, A. Kalyan, et al. RL4F: generating natural language feedback\nwith reinforcement learning for repairing model outputs. In A. Rogers, J. L. Boyd-Graber,\nN. Okazaki, eds., Proceedings of the 61st Annual Meeting of the Association for Computational\nLinguistics (Volume 1: Long Papers), ACL 2023, Toronto, Canada, July 9-14, 2023, pages\n7716\u20137733. Association for Computational Linguistics, 2023.\n[103] Peng, B., M. Galley, P. He, et al. Check your facts and try again: Improving large language\nmodels with external knowledge and automated feedback. CoRR, abs/2302.12813, 2023.",
+        "Reflexion: Language agents with verbal reinforcement\nlearning. Advances in Neural Information Processing\nSystems, 2024, 36\n13. Shen Y , Song K, Tan X, Li D, Lu W, Zhuang Y . Hugginggpt: Solving ai tasks with chatgpt and its friends\nin hugging face. Advances in Neural Information Processing Systems, 2024, 36\n14. Qin Y , Liang S, Ye Y , Zhu K, Yan L, Lu Y , Lin Y ,\nCong X, Tang X, Qian B, others . Toolllm: Facilitating\nlarge language models to master 16000 + real-world\napis. arXiv preprint arXiv:2307.16789, 2023\n15. Schick T, Dwivedi-Yu J, Dess\u00ec R, Raileanu R, Lomeli\nM, Hambro E, Zettlemoyer L, Cancedda N, Scialom T.\nToolformer: Language models can teach themselves to\nuse tools. Advances in Neural Information Processing\nSystems, 2024, 36\n16. Zhu X, Chen Y , Tian H, Tao C, Su W, Yang C, Huang\nG, Li B, Lu L, Wang X, others . Ghost in the minecraft:\nGenerally capable agents for open-world enviroments\nvia large language models with text-based knowledge"
+      ],
+      "chunk_ids": [
+        "2303.11366:p1:c1",
+        "2303.11366:p1:c0",
+        "2303.11366:p2:c3",
+        "2309.07864:p54:c0",
+        "2308.11432:p34:c3"
+      ],
+      "model": "gemini:gemini-3.5-flash-lite",
+      "retrieval_ms": 40.29991699644597,
+      "llm_ms": 3678.447624995897,
+      "ttft_ms": 3599.4661660006386,
+      "total_ms": 3805.2052079947316,
+      "cost_usd": 0.00066,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.862015135118027,
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0
+    },
+    {
+      "id": "q10",
+      "question": "What does chain-of-thought prompting show about reasoning in large language models?",
+      "reference": "Providing a few exemplars that contain intermediate reasoning steps (a chain of thought) significantly improves the reasoning ability of sufficiently large language models; for example PaLM 540B with eight chain-of-thought exemplars reached state-of-the-art accuracy on GSM8K math word problems.",
+      "source_arxiv_id": "2201.11903",
+      "response": "Chain-of-thought prompting significantly improves the ability of large language models to perform complex reasoning by generating a series of intermediate reasoning steps [S1]. It is an emergent property of model scale that allows sufficiently large models to successfully handle reasoning tasks such as arithmetic, symbolic, and commonsense reasoning [S3, S4]. Furthermore, this method allows models to decompose multi-step problems into intermediate steps, allocating additional computation to solve them [S5].",
+      "contexts": [
+        "Chain-of-Thought Prompting Elicits Reasoning\nin Large Language Models\nJason Wei Xuezhi Wang Dale Schuurmans Maarten Bosma\nBrian Ichter Fei Xia Ed H. Chi Quoc V . Le Denny Zhou\nGoogle Research, Brain Team\n{jasonwei,dennyzhou}@google.com\nAbstract\nWe explore how generating a chain of thought\u2014a series of intermediate reasoning\nsteps\u2014signi\ufb01cantly improves the ability of large language models to perform\ncomplex reasoning. In particular, we show how such reasoning abilities emerge\nnaturally in suf\ufb01ciently large language models via a simple method called chain-ofthought prompting, where a few chain of thought demonstrations are provided as\nexemplars in prompting.\nExperiments on three large language models show that chain-of-thought prompting\nimproves performance on a range of arithmetic, commonsense, and symbolic\nreasoning tasks. The empirical gains can be striking. For instance, prompting a\nPaLM 540B with just eight chain-of-thought exemplars achieves state-of-the-art",
+        "experiments on commonsense reasoning underscored how the linguistic nature of chain-of-thought\nreasoning makes it generally applicable (Section 4). Finally, we showed that for symbolic reasoning,\nchain-of-thought prompting facilitates OOD generalization to longer sequence lengths (Section 5). In\nall experiments, chain-of-thought reasoning is elicited simply by prompting an off-the-shelf language\nmodel. No language models were \ufb01netuned in the process of writing this paper.\nThe emergence of chain-of-thought reasoning as a result of model scale has been a prevailing theme\n(Wei et al., 2022b). For many reasoning tasks where standard prompting has a \ufb02at scaling curve, chainof-thought prompting leads to dramatically increasing scaling curves. Chain-of-thought prompting\nappears to expand the set of tasks that large language models can perform successfully\u2014in other\nwords, our work underscores that standard prompting only provides a lower bound on the capabilities",
+        "popularization of few-shot prompting as given by Brown et al. (2020), several general approaches\nhave improved the prompting ability of models, such as automatically learning prompts (Lester et al.,\n2021) or giving models instructions describing a task (Wei et al., 2022a; Sanh et al., 2022; Ouyang\net al., 2022). Whereas these approaches improve or augment the input part of the prompt (e.g.,\ninstructions that are prepended to inputs), our work takes the orthogonal direction of augmenting the\noutputs of language models with a chain of thought.\n8 Conclusions\nWe have explored chain-of-thought prompting as a simple and broadly applicable method for enhancing reasoning in language models. Through experiments on arithmetic, symbolic, and commonsense\nreasoning, we \ufb01nd that chain-of-thought reasoning is an emergent property of model scale that allows\nsuf\ufb01ciently large language models to perform reasoning tasks that otherwise have \ufb02at scaling curves.",
+        "thought for language models of suf\ufb01cient scale.\n6 Discussion\nWe have explored chain-of-thought prompting as a simple mechanism for eliciting multi-step reasoning behavior in large language models. We \ufb01rst saw that chain-of-thought prompting improves\nperformance by a large margin on arithmetic reasoning, yielding improvements that are much stronger\nthan ablations and robust to different annotators, exemplars, and language models (Section 3). Next,\n3We tested 10 common names using GPT-3davinci and it got all but one correct.\n4For names of length longer than 2 words, we concatenate multiple \ufb01rst and last names together.\n8",
+        "language models can generate chains of thought if demonstrations of chain-of-thought reasoning are\nprovided in the exemplars for few-shot prompting.\nFigure 1 shows an example of a model producing a chain of thought to solve a math word problem\nthat it would have otherwise gotten incorrect. The chain of thought in this case resembles a solution\nand can interpreted as one, but we still opt to call it a chain of thought to better capture the idea that it\nmimics a step-by-step thought process for arriving at the answer (and also, solutions/explanations\ntypically come after the \ufb01nal answer (Narang et al., 2020; Wiegreffe et al., 2022; Lampinen et al.,\n2022, inter alia)).\nChain-of-thought prompting has several attractive properties as an approach for facilitating reasoning\nin language models.\n1. First, chain of thought, in principle, allows models to decompose multi-step problems into\nintermediate steps, which means that additional computation can be allocated to problems"
+      ],
+      "chunk_ids": [
+        "2201.11903:p1:c0",
+        "2201.11903:p9:c0",
+        "2201.11903:p9:c4",
+        "2201.11903:p8:c4",
+        "2201.11903:p3:c0"
+      ],
+      "model": "gemini:gemini-3.5-flash-lite",
+      "retrieval_ms": 62.18804200034356,
+      "llm_ms": 881.6639159995248,
+      "ttft_ms": 1022.2635000027367,
+      "total_ms": 1127.064958003757,
+      "cost_usd": 0.00062,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.9185554423280354,
+      "context_precision": 0.7499999999625,
+      "context_recall": 0.0
+    },
+    {
+      "id": "q11",
+      "question": "How does Tree of Thoughts generalize chain-of-thought prompting, and what result does it report on the Game of 24?",
+      "reference": "Tree of Thoughts lets the model explore multiple reasoning paths over coherent text units called thoughts, self-evaluate choices, and use lookahead and backtracking with search. On the Game of 24, GPT-4 with chain-of-thought solved 4% of tasks while Tree of Thoughts solved 74%.",
+      "source_arxiv_id": "2305.10601",
+      "response": "Tree of Thoughts (ToT) generalizes the Chain of Thought (CoT) approach by enabling exploration over coherent units of text (\"thoughts\") that serve as intermediate steps, allowing language models to explore multiple reasoning paths organized as a tree [S1, S2]. While CoT samples thoughts sequentially without explicit decomposition, ToT leverages problem properties to design intermediate thought steps and frames the problem as a search over states [S2]. The corpus mentions that ToT produces better results and enables new ways to use language models for tasks requiring search or planning [S4], but it does not specify the exact numerical success rate achieved on the Game of 24 challenge.",
+      "contexts": [
+        "Tree of Thoughts: Deliberate Problem Solving\nwith Large Language Models\nShunyu Yao\nPrinceton University\nDian Yu\nGoogle DeepMind\nJeffrey Zhao\nGoogle DeepMind\nIzhak Shafran\nGoogle DeepMind\nThomas L. Griffiths\nPrinceton University\nYuan Cao\nGoogle DeepMind\nKarthik Narasimhan\nPrinceton University\nAbstract\nLanguage models are increasingly being deployed for general problem solving\nacross a wide range of tasks, but are still confined to token-level, left-to-right\ndecision-making processes during inference. This means they can fall short in\ntasks that require exploration, strategic lookahead, or where initial decisions play\na pivotal role. To surmount these challenges, we introduce a new framework for\nlanguage model inference, \u201cTree of Thoughts\u201d (ToT), which generalizes over the\npopular \u201cChain of Thought\u201d approach to prompting language models, and enables\nexploration over coherent units of text (\u201cthoughts\u201d) that serve as intermediate steps",
+        "To address these shortcomings, we introduce Tree of Thoughts (ToT), a paradigm that allows LMs to\nexplore multiple reasoning paths over thoughts (Figure 1(c)). ToT frames any problem as a search\nover a tree, where each node is a state s = [x, z1\u00b7\u00b7\u00b7i] representing a partial solution with the input and\nthe sequence of thoughts so far. A specific instantiation of ToT involves answering four questions:\n1. How to decompose the intermediate process into thought steps; 2. How to generate potential\nthoughts from each state; 3. How to heuristically evaluate states; 4. What search algorithm to use.\n1. Thought decomposition. While CoT samples thoughts coherently without explicit decomposition,\nToT leverages problem properties to design and decompose intermediate thought steps. As Table 1\nshows, depending on different problems, a thought could be a couple of words (Crosswords), a line of\nequation (Game of 24), or a whole paragraph of writing plan (Creative Writing). In general, a thought",
+        "Chain-of-Thought Prompting Elicits Reasoning\nin Large Language Models\nJason Wei Xuezhi Wang Dale Schuurmans Maarten Bosma\nBrian Ichter Fei Xia Ed H. Chi Quoc V . Le Denny Zhou\nGoogle Research, Brain Team\n{jasonwei,dennyzhou}@google.com\nAbstract\nWe explore how generating a chain of thought\u2014a series of intermediate reasoning\nsteps\u2014signi\ufb01cantly improves the ability of large language models to perform\ncomplex reasoning. In particular, we show how such reasoning abilities emerge\nnaturally in suf\ufb01ciently large language models via a simple method called chain-ofthought prompting, where a few chain of thought demonstrations are provided as\nexemplars in prompting.\nExperiments on three large language models show that chain-of-thought prompting\nimproves performance on a range of arithmetic, commonsense, and symbolic\nreasoning tasks. The empirical gains can be striking. For instance, prompting a\nPaLM 540B with just eight chain-of-thought exemplars achieves state-of-the-art",
+        "Game of 24 Creative Writing 5x5 Crosswords\nInput 4 numbers (4 9 10 13) 4 random sentences 10 clues (h1. presented;..)\nOutput An equation to reach 24\n(13-9)*(10-4)=24\nA passage of 4 paragraphs\nending in the 4 sentences\n5x5 letters: SHOWN;\nWIRRA; A V AIL; ...\nThoughts 3 intermediate equations\n(13-9=4 (left 4,4,10); 10-\n4=6 (left 4,6); 4*6=24)\nA short writing plan\n(1. Introduce a book that\nconnects...)\nWords to fill in for clues:\n(h1. shown; v5. naled; ...)\n#ToT steps 3 1 5-10 (variable)\nTable 1: Task overview. Input, output, thought examples are in blue.\ndeliberate search in trees of thoughts (ToT) produces better results, and more importantly, interesting\nand promising new ways to use language models to solve problems requiring search or planning.\nUnless otherwise stated, we perform experiments using a Chat Completion mode GPT-4 1 with a\nsampling temperature of 0.7.\n4.1 Game of 24\nGame of 24 is a mathematical reasoning challenge, where the goal is to use 4 numbers and basic",
+        "answers. The model gives the answer directly, as shown in Figure 1 (left).\nChain-of-thought prompting. Our proposed approach is to augment each exemplar in few-shot\nprompting with a chain of thought for an associated answer, as illustrated in Figure 1 (right). As most\nof the datasets only have an evaluation split, we manually composed a set of eight few-shot exemplars\nwith chains of thought for prompting\u2014Figure 1 (right) shows one chain of thought exemplar, and the\nfull set of exemplars is given in Appendix Table 20. (These particular exemplars did not undergo\nprompt engineering; robustness is studied in Section 3.4 and Appendix A.2.) To investigate whether\nchain-of-thought prompting in this form can successfully elicit successful reasoning across a range of\n3"
+      ],
+      "chunk_ids": [
+        "2305.10601:p1:c0",
+        "2305.10601:p3:c3",
+        "2201.11903:p1:c0",
+        "2305.10601:p5:c0",
+        "2201.11903:p3:c4"
+      ],
+      "model": "gemini:gemini-3.5-flash-lite",
+      "retrieval_ms": 135.38700000208337,
+      "llm_ms": 1145.368250006868,
+      "ttft_ms": 937.0058749991586,
+      "total_ms": 1378.521708000335,
+      "cost_usd": 0.000767,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.7660205858803638,
+      "context_precision": null,
+      "context_recall": 0.5
+    },
+    {
+      "id": "q12",
+      "question": "What is self-consistency decoding?",
+      "reference": "Self-consistency replaces greedy decoding in chain-of-thought prompting: it samples a diverse set of reasoning paths and then selects the most consistent final answer by marginalizing out the reasoning paths, effectively a majority vote over sampled answers.",
+      "source_arxiv_id": "2203.11171",
+      "response": "Self-consistency is a decoding method that avoids the repetitiveness and local-optimality of greedy decoding while mitigating the stochasticity of a single sampled generation [S1]. It acts as a \"self-ensemble\" approach rather than a traditional model-ensemble, replacing multiple trained models with diverse reasoning paths [S2, S4]. By generating multiple different ways of thinking and taking a majority vote on the final answers, it increases confidence when multiple paths lead to the same result [S1, S2].",
+      "contexts": [
+        "human experience that if multiple different ways of thinking lead to the same answer, one has greater\ncon\ufb01dence that the \ufb01nal answer is correct. Compared to other decoding methods, self-consistency\navoids the repetitiveness and local-optimality that plague greedy decoding, while mitigating the\nstochasticity of a single sampled generation.\n1\narXiv:2203.11171v4 [cs.CL] 7 Mar 2023",
+        "Table 6: Compare self-consistency with beam search decoding on the UL2-20B model.\nComparison to Ensemble-based Approaches We further compare self-consistency to ensemblebased methods for few-shot learning. In particular, we consider ensembling by: (1) prompt order\npermutation: we randomly permute the exemplars in the prompt 40 times to mitigate model\u2019s\nsensitivity to prompt order (Zhao et al., 2021; Lu et al., 2021); and (2) multiple sets of prompts\n(Gao et al., 2021): we manually write 3 different sets of prompts. We took majority vote of the\nanswers from greedy decoding in both approaches as an ensemble. Table 7 shows that compared to\nself-consistency, existing ensemble-based approaches achieve a much smaller gain.8 In addition, note\nthat self-consistency is different from a typical model-ensemble approach, where multiple models\nare trained and their outputs are aggregated. Self-consistency acts more like a \u201cself-ensemble\u201d on",
+        "Published as a conference paper at ICLR 2023\n3.2 M AIN RESULTS\nWe report the results of self-consistency averaged over 10 runs, where we sampled 40 outputs\nindependently from the decoder in each run. The baseline we compare to is chain-of-thought\nprompting with greedy decoding (Wei et al., 2022), referred to as CoT-prompting, which has been\npreviously used for decoding in large language models (Chowdhery et al., 2022).\nArithmetic Reasoning The results are shown in Table 2.7 Self-consistency improves the arithmetic\nreasoning performance over all four language models signi\ufb01cantly over chain-of-thought prompting.\nMore surprisingly, the gains become more signi\ufb01cant when the language model\u2019s scale increases,\ne.g., we see +3%-6% absolute accuracy improvement over UL2-20B but +9%-23% for LaMDA-\n137B and GPT-3. For larger models that already achieve high accuracy on most tasks (e.g., GPT-3\nand PaLM-540B), self-consistency still contributes signi\ufb01cant additional gains with +12%-18%",
+        "self-consistency still improves accuracy by generating intermediate equations; however, compared to\ngenerating natural language reasoning paths, the gain is smaller since the equations are much shorter\nand less opportunity remains for generating diversity in the decoding process. In addition, we tested\nself-consistency with zero-shot chain-of-thought (Kojima et al., 2022) and show that self-consistency\nworks for zero-shot CoT as well and improves the results signi\ufb01cantly (+26.2%) in Table 8.\n9We use the same prompts as before, but swap all the numbers in the reasoning paths with random numbers\nexcept the \ufb01nal answer, e.g., from \u201cThere are 3 cars in the parking lot already. 2 more arrive. Now there are 3 +\n2 = 5 cars.\u201d to \u201cThere are 7 cars in the parking lot already. 6 more arrive. Now there are 7 + 6 = 5 cars.\u201d.\n8",
+        "prompts. We further study if self-consistency can help improve a language model\u2019s robustness to\nimperfect prompts.9 We show the results in Table 8: while imperfect prompts decrease accuracy with\ngreedy decoding (17.1 \u2192 14.9), self-consistency can \ufb01ll in the gaps and robustly improve the results.\nAdditionally, we found that the consistency (in terms of % of decodes agreeing with the \ufb01nal\naggregated answer) is highly correlated with accuracy (Figure 5, over GSM8K). This suggests that\none can use self-consistency to provide anuncertainty estimate of the model in its generated solutions.\nIn other words, one can use low consistency as an indicator that the model has low con\ufb01dence; i.e.,\nself-consistency confers some ability for the model to \u201cknow when it doesn\u2019t know\u201d.\nLaMDA-137B\nPrompt with correct chain-of-thought 17.1\nPrompt with imperfect chain-of-thought 14.9\n+ Self-consistency (40 paths) 23.4\nPrompt with equations 5.0\n+ Self-consistency (40 paths) 6.5"
+      ],
+      "chunk_ids": [
+        "2203.11171:p1:c4",
+        "2203.11171:p7:c3",
+        "2203.11171:p5:c0",
+        "2203.11171:p8:c4",
+        "2203.11171:p8:c2"
+      ],
+      "model": "gemini:gemini-3.5-flash-lite",
+      "retrieval_ms": 191.2322909993236,
+      "llm_ms": 930.6064159973175,
+      "ttft_ms": 1072.5233330012998,
+      "total_ms": 1284.3078750011045,
+      "cost_usd": 0.000655,
+      "faithfulness": null,
+      "answer_relevancy": null,
+      "context_precision": null,
+      "context_recall": null
+    },
+    {
+      "id": "q13",
+      "question": "What is AutoGen?",
+      "reference": "AutoGen is an open-source framework for building LLM applications from multiple customizable, conversable agents that cooperate by conversing with each other to solve tasks; agents can combine LLMs, human input and tools, and behavior is defined through conversation programming.",
+      "source_arxiv_id": "2308.08155",
+      "response": "AutoGen is a generic framework designed for building diverse, complex LLM applications of varying capacities across domains such as mathematics, coding, question answering, operations research, online decision-making, and entertainment [S1]. It utilizes multi-agent conversations to facilitate collaborative or adversarial agent interactions, allowing agents to share information, complement each other's abilities, and collectively arrive at better solutions [S2]. The framework provides ease of use through out-of-the-box built-in agents, modularity via the independent division of tasks, programmability for customizing workflows, and native mechanisms for human involvement and oversight [S3, S4].",
+      "contexts": [
+        "patterns for different applications. AutoGen serves as a generic framework for\nbuilding diverse applications of various complexities and LLM capacities. Empirical studies demonstrate the effectiveness of the framework in many example\napplications, with domains ranging from mathematics, coding, question answering, operations research, online decision-making, entertainment, etc.\n1Corresponding author. Email: auto-gen@outlook.com\n2https://github.com/microsoft/autogen\narXiv:2308.08155v2 [cs.AI] 3 Oct 2023",
+        "with AIs to solve problems or generally participate in the activity. AutoGen also facilitates interactive user instructions to ensure the process stays on the desired path. (A1, A2, A5, and A6)\n\u2022 Collaborative/adversarial agent interactions : Like many collaborative agent systems (Dong\net al., 2023), agents inAutoGen can share information and knowledge, to complement each other\u2019s\nabilities and collectively arrive at better solutions. (A1, A2, A3, and A4). Analogously, in certain\nscenarios, some agents are required to work in an adversarial way. Relevant information is shared\namong different conversations in a controlled manner, preventing distraction or hallucination. (A4,\nA6). AutoGen supports both patterns, enabling effective utilization and augmentation of LLMs.\nB.1 General Guidelines for Using AutoGen\nBelow we give some recommendations for using agents in AutoGen to accomplish a task.\n1. Consider using built-in agents first. For example, AssistantAgent is pre-configured to be",
+        "space for innovation. In reflecting on why these benefits can be achieved in these applications with\nAutoGen, we believe there are a few reasons:\n\u2022 Ease of use: The built-in agents can be used out-of-the-box, delivering strong performance even\nwithout any customization. (A1, A3)\n\u2022 Modularity: The division of tasks into separate agents promotes modularity in the system. Each\nagent can be developed, tested, and maintained independently, simplifying the overall development process and facilitating code management. (A3, A4, A5, and A6)\n\u2022 Programmability: AutoGen allows users to extend/customize existing agents to develop systems\nsatisfying their specific needs with ease. (A1-A6). For example, withAutoGen, the core workflow\ncode in A4 is reduced from over 430 lines to 100 lines, for a 4x saving.\n\u2022 Allowing human involvement: AutoGen provides a native mechanism to achieve human participation and/or human oversight. With AutoGen, humans can seamlessly and optionally cooperate",
+        "and extending existing agents, as well as programming conversations between them.\nOur experiments, as detailed in Section 3, demonstrate that this approach offers numerous benefits.\nThe adoption of AutoGen has resulted in improved performance (over state-of-the-art approaches),\nreduced development code, and decreased manual burden for existing applications. It offers flexibility to developers, as demonstrated in A1 (scenario 3), A5, and A6, where AutoGen enables\nmulti-agent chats to follow a dynamic pattern rather than fixed back-and-forth interactions. It allows\nhumans to engage in activities alongside multiple AI agents in a conversational manner. Despite the\ncomplexity of these applications (most involving more than two agents or dynamic multi-turn agent\ncooperation), the implementation based onAutoGen remains straightforward. Dividing tasks among\nseparate agents promotes modularity. Furthermore, since each agent can be developed, tested, and",
+        "which can dynamically select the next speaker and then broadcast its response to other agents. We\nelaborate on this feature and its application in Section 3. We provide implemented working systems\nto showcase all these different patterns, with some of them visualized in Figure 3.\n3 Applications of AutoGen\nWe demonstrate six applications using AutoGen (see Figure 3) to illustrate its potential in simplifying the development of high-performance multi-agent applications. These applications are selected\nbased on their real-world relevance (A1, A2, A4, A5, A6), problem difficulty and solving capabilities enabled by AutoGen (A1, A2, A3, A4), and innovative potential (A5, A6). Together, these\ncriteria showcase AutoGen\u2019s role in advancing the LLM-application landscape.\n5"
+      ],
+      "chunk_ids": [
+        "2308.08155:p1:c2",
+        "2308.08155:p16:c2",
+        "2308.08155:p16:c1",
+        "2308.08155:p9:c4",
+        "2308.08155:p5:c5"
+      ],
+      "model": "gemini:gemini-3.5-flash-lite",
+      "retrieval_ms": 39.647290999710094,
+      "llm_ms": 882.0207500029937,
+      "ttft_ms": 1047.0657909972942,
+      "total_ms": 1414.7342079959344,
+      "cost_usd": 0.000684,
+      "faithfulness": null,
+      "answer_relevancy": null,
+      "context_precision": null,
+      "context_recall": null
+    },
+    {
+      "id": "q14",
+      "question": "How does MetaGPT organize multi-agent collaboration?",
+      "reference": "MetaGPT encodes human standardized operating procedures (SOPs) into prompt sequences and assigns agents specialized roles such as product manager, architect, project manager and engineer in an assembly-line workflow, using structured outputs such as documents and diagrams to reduce cascading hallucinations.",
+      "source_arxiv_id": "2308.00352",
+      "response": "MetaGPT organizes multi-agent collaboration by encoding human-like Standardized Operating Procedures (SOPs) into prompt sequences to streamline workflows and reduce errors [S1, S3, S5]. It utilizes an assembly line paradigm that assigns diverse roles with domain expertise to various agents, breaking down complex tasks into manageable subtasks [S3, S5]. Additionally, the framework incorporates efficient sharing mechanisms\u2014such as message pools and subscriptions\u2014along with well-defined functions for role definition and message sharing [S1, S2].",
+      "contexts": [
+        "Published as a conference paper at ICLR 2024\n\u2022 We introduce MetaGPT, a meta-programming framework for multi-agent collaboration based on\nLLMs. It is highly convenient and flexible, with well-defined functions like role definition and\nmessage sharing, making it a useful platform for developing LLM-based multi-agent systems.\n\u2022 Our innovative integration of human-like SOPs throughout MetaGPT\u2019s design significantly enhances its robustness, reducing unproductive collaboration among LLM-based agents. Furthermore,\nwe introduce a novel executive feedback mechanism that debugs and executes code during runtime,\nsignificantly elevating code generation quality (e.g., 5.4% absolute improvement on MBPP).\n\u2022 We achieve state-of-the-art performance on HumanEval (Chen et al., 2021a) and MBPP (Austin\net al., 2021). Extensive results convincingly validate MetaGPT, suggesting that it is a promising\nmeta-programming framework for developing LLM-based multi-agent systems.\n2 R ELATED WORK",
+        "leverages role specialization, workflow management, and efficient sharing mechanisms such as message pools and subscriptions, rendering it a flexible and portable platform for autonomous agents\nand multi-agent frameworks. It uses an executable feedback mechanism to enhance code generation\nquality during runtime. In extensive experiments, MetaGPT achieves state-of-the-art performance\non multiple benchmarks. The successful integration of human-like SOPs inspires future research\non human-inspired techniques for artificial multi-agent systems. We also view our work as an early\nattempt to regulate LLM-based multi-agent frameworks. See also the outlook (Appendix A).\n9",
+        "complex tasks, however, are complicated through logic inconsistencies due to\ncascading hallucinations caused by naively chaining LLMs. Here we introduce\nMetaGPT, an innovative meta-programming framework incorporating efficient\nhuman workflows into LLM-based multi-agent collaborations. MetaGPT encodes Standardized Operating Procedures (SOPs) into prompt sequences for more\nstreamlined workflows, thus allowing agents with human-like domain expertise\nto verify intermediate results and reduce errors. MetaGPT utilizes an assembly\nline paradigm to assign diverse roles to various agents, efficiently breaking down\ncomplex tasks into subtasks involving many agents working together. On collaborative software engineering benchmarks, MetaGPT generates more coherent\nsolutions than previous chat-based multi-agent systems. Our project can be found\nat https://github.com/geekan/MetaGPT.\n1 I NTRODUCTION",
+        "\u2022 MetaGPT: MetaGPT (Hong et al., 2023) is a specialized LLM application based on a multi-agent\nconversation framework for automatic software development. They assign different roles to GPTs\nto collaboratively develop software. They differ from AutoGen by being specialized solutions to\na certain scenario, while AutoGen is a generic infrastructure to facilitate building applications for\nvarious scenarios.\nThere are a few other specialized single-agent or multi-agent systems, such as V oyager (Wang et al.,\n2023a) and Generative Agents (Park et al., 2023), which we skip due to lower relevance. In Table 1,\nwe summarize differences between AutoGen and the most relevant multi-agent systems.\nTable 1: Summary of differences between AutoGen and other related multi-agent systems. infrastructure: whether the system is designed as a generic infrastructure for building LLM applications.\nconversation pattern: the types of patterns supported by the implemented systems. Under the",
+        "the virus and the Decision-Making Model which represents\nthe agents\u2019 decision-making process when facing the virus.\n5 Implementation Tools and Resources\n5.1 Multi-Agents Framework\nWe provide a detailed introduction to three open-source\nmulti-agent frameworks: MetaGPT [Hong et al. , 2023 ],\nCAMEL [Li et al., 2023b], and Autogen [Wu et al., 2023a].\nThey are all frameworks that utilize language models for\ncomplex task-solving with a focus on multi-agent collaboration, but they differ in their approaches and applications.\nMetaGPT is designed to embed human workflow processes\ninto the operation of language model agents, thereby reducing\nthe hallucination problem that often arises in complex tasks.\nIt does this by encoding Standard Operating Procedures into\nthe system and using an assembly line approach to assign specific roles to different agents.\nCAMEL, or Communicative Agent Framework, is oriented\ntowards facilitating autonomous cooperation among agents."
+      ],
+      "chunk_ids": [
+        "2308.00352:p3:c0",
+        "2308.00352:p9:c3",
+        "2308.00352:p1:c1",
+        "2308.08155:p15:c0",
+        "2402.01680:p10:c1"
+      ],
+      "model": "gemini:gemini-3.5-flash-lite",
+      "retrieval_ms": 33.26350000133971,
+      "llm_ms": 2662.559500000498,
+      "ttft_ms": 2457.9833749958198,
+      "total_ms": 2776.9545409973944,
+      "cost_usd": 0.000637,
+      "faithfulness": null,
+      "answer_relevancy": null,
+      "context_precision": null,
+      "context_recall": null
+    },
+    {
+      "id": "q15",
+      "question": "What are the main components of the Generative Agents architecture?",
+      "reference": "The Generative Agents architecture has a memory stream that records experiences in natural language, a reflection mechanism that synthesizes memories into higher-level inferences, and planning that translates conclusions and the environment into action; it was demonstrated with 25 agents in a Smallville sandbox.",
+      "source_arxiv_id": "2304.03442",
+      "response": "The generative agent architecture comprises three main components: memory, planning, and reflection [S4]. At the center is the memory stream, a long-term memory module and database that records a comprehensive, natural language description of an agent's experiences [S1, S4]. From this memory stream, relevant records are retrieved to plan actions and react appropriately to the environment [S4]. Additionally, records are recursively synthesized into higher-level reflections that guide the agent's behavior [S4].",
+      "contexts": [
+        "their environment; they create daily plans that reflect their characteristics and experiences, act out those plans, react, and re-plan\nwhen appropriate; they respond when the end user changes their\nenvironment or commands them in natural language. For instance,\ngenerative agents turn off the stove when they see that their breakfast is burning, wait outside the bathroom if it is occupied, and\nstop to chat when they meet another agent they want to talk to.1\nA society full of generative agents is marked by emergent social\ndynamics where new relationships are formed, information diffuses,\nand coordination arises across agents.\nTo enable generative agents, we describe an agent architecture\nthat stores, synthesizes, and applies relevant memories to generate\nbelievable behavior using a large language model. Our architecture\ncomprises three main components. The first is the memory stream,\na long-term memory module that records, in natural language, a",
+        "technological experiences.\n8.2 Future Work and Limitations\nIn this work, we introduced generative agents and presented an\ninitial implementation and evaluation of their architecture. Future\nresearch can build upon the proposed agent architecture to improve\nand further evaluate its performance. In terms of implementation,\nthe retrieval module, for example, could be enhanced to retrieve\nmore relevant information given a context by fine-tuning the relevance, recency, and importance functions that compose the retrieval\nfunction. Additionally, efforts can be made to improve the architecture\u2019s performance, making it more cost-effective. The present\nstudy required substantial time and resources to simulate 25 agents\nfor two days, costing thousands of dollars in token credits and taking multiple days to complete. To enhance real-time interactivity,\nfuture work can explore parallelizing agents or developing language models specifically designed for building generative agents.",
+        "UIST \u201923, October 29-November 1, 2023, San Francisco, CA, USA J.S. Park, J.C. O\u2019Brien, C.J. Cai, M.R. Morris, P. Liang, M.S. Bernstein\nFigure 5: Our generative agent architecture. Agents perceive their environment, and all perceptions are saved in a comprehensive\nrecord of the agent\u2019s experiences called the memory stream. Based on their perceptions, the architecture retrieves relevant\nmemories and uses those retrieved actions to determine an action. These retrieved memories are also used to form longer-term\nplans and create higher-level reflections, both of which are entered into the memory stream for future use.\n4 GENERATIVE AGENT ARCHITECTURE\nGenerative agents aim to provide a framework for behavior in an\nopen world: one that can engage in interactions with other agents\nand react to changes in the environment. Generative agents take",
+        "that must be retained, a core challenge of our architecture is to\nensure that the most relevant pieces of the agent\u2019s memory are\nretrieved and synthesized when needed.\nAt the center of our architecture is the memory stream, a database that maintains a comprehensive record of an agent\u2019s experience. From the memory stream, records are retrieved as relevant to\nplan the agent\u2019s actions and react appropriately to the environment.\nRecords are recursively synthesized into higher- and higher-level\nreflections that guide behavior. Everything in the architecture is\nrecorded and reasoned over as a natural language description, allowing the architecture to leverage a large language model.\nOur current implementation utilizes the gpt3.5-turbo version of\nChatGPT [77]. We expect that the architectural basics of generative agents\u2014memory, planning, and reflection\u2014will likely remain\nthe same as language models improve. Newer language models\n(e.g., GPT-4) will continue to expand the expressive power and",
+        "that are difficult or risky to test with real human participants. By\nadhering to these principles, we can ensure that the deployment of\ngenerative agents in the wild is ethical and socially responsible.\n9 CONCLUSION\nThis paper introduces generative agents, interactive computational\nagents that simulate human behavior. We describe an architecture for generative agents that provides a mechanism for storing\na comprehensive record of an agent\u2019s experiences, deepening its\nunderstanding of itself and the environment through reflection,\nand retrieving a compact subset of that information to inform the\nagent\u2019s actions. We then demonstrate the potential of generative\nagents by manifesting them as non-player characters in a Sims-style\ngame world and simulating their lives within it. Evaluations suggest\nthat our architecture creates believable behavior. Looking ahead,\nwe suggest that generative agents can play roles in many interactive applications, ranging from design tools to social computing"
+      ],
+      "chunk_ids": [
+        "2304.03442:p2:c4",
+        "2304.03442:p17:c5",
+        "2304.03442:p8:c0",
+        "2304.03442:p8:c2",
+        "2304.03442:p18:c4"
+      ],
+      "model": "gemini:gemini-3.5-flash-lite",
+      "retrieval_ms": 24.58587499859277,
+      "llm_ms": 814.8125000006985,
+      "ttft_ms": 750.6319579988485,
+      "total_ms": 1011.8932500045048,
+      "cost_usd": 0.000618,
+      "faithfulness": null,
+      "answer_relevancy": null,
+      "context_precision": null,
+      "context_recall": null
+    },
+    {
+      "id": "q16",
+      "question": "How does MemGPT manage limited context windows?",
+      "reference": "MemGPT uses virtual context management inspired by hierarchical memory in operating systems: it moves information between a fast main context and slower external storage so the LLM appears to have a much larger context window, and it uses interrupts to manage control flow.",
+      "source_arxiv_id": "2310.08560",
+      "response": "MemGPT manages limited context windows by using a virtual context management technique inspired by hierarchical memory systems in traditional operating systems [S2]. It treats the LLM's context window as a constrained physical memory resource and allows the LLM to intelligently move data between this main context and external storage tiers, such as archival and recall storage [S1, S4, S5]. Through built-in function calls, the LLM can retrieve missing historical data into context while evicting less relevant data to external storage without user intervention [S1, S3, S4].",
+      "contexts": [
+        "Figure 1. MemGPT (left) writes data to persistent memory after\nit receives a system alert about limited context space.\nwith virtual memory , which provides an illusion of there\nbeing more memory resources than are actually available\nin physical (i.e., main) memory by the OS paging overflow data to disk and retrieving data (via a page fault) back\ninto memory when accessed by applications. To provide a\nsimilar illusion of longer context length (analogous to virtual memory), we allow the LLM to manage what is placed\nin its own context (analogous to physical memory) via an\n\u2018LLM OS\u2019, which we call MemGPT. MemGPT enables the\nLLM to retrieve relevant historical data missing from what\nis placed in-context, and also evict less relevant data from\ncontext and into external storage systems. Figure 3 illustrates the components of MemGPT.\nThe combined use of a memory-hierarchy, OS functions\nand event-based control flow allow MemGPT to handle\nunbounded context using LLMs that have finite context",
+        "MemGPT: Towards LLMs as Operating Systems\nCharles Packer 1 Sarah Wooders 1 Kevin Lin 1\nVivian Fang 1 Shishir G. Patil 1 Ion Stoica 1 Joseph E. Gonzalez 1\nAbstract\nLarge language models (LLMs) have revolutionized AI, but are constrained by limited context\nwindows, hindering their utility in tasks like extended conversations and document analysis. To\nenable using context beyond limited context windows, we propose virtual context management, a\ntechnique drawing inspiration from hierarchical\nmemory systems in traditional operating systems\nwhich provide the illusion of an extended virtual memory via paging between physical memory and disk. Using this technique, we introduce\nMemGPT (MemoryGPT), a system that intelligently manages different storage tiers in order\nto effectively provide extended context within\nthe LLM\u2019s limited context window. We evaluate our OS-inspired design in two domains where\nthe limited context windows of modern LLMs\nseverely handicaps their performance: document",
+        "MemGPT provides function calls that the LLM processor\nto manage its own memory without any user intervention.\n2.1. Main context (prompt tokens)\nThe prompt tokens in MemGPT are split into three contiguous sections: the system instructions, working context, and FIFO Queue. The system instructions are readonly (static) and contain information on the MemGPT control flow, the intended usage of the different memory levels, and instructions on how to use the MemGPT functions\n(e.g. how to retrieve out-of-context data). Working context is a fixed-size read/write block of unstructured text,\nwriteable only via MemGPT function calls. In conversational settings, working context is intended to be used to\nstore key facts, preferences, and other important information about the user and the persona the agent is adopting,\nallowing the agent to converse fluently with the user. The\nFIFO queue stores a rolling history of messages, including\nmessages between the agent and user, as well as system",
+        "MemGPT: Towards LLMs as Operating Systems\nSystem Instructions Working Context Output Bu\ufb00er\nRead-Only (static)\nMemGPT System Prompt\nRead-Write\nWrite via Functions\nRead-Write\nWrite via Queue Manager\nLLM Finite Context Window (e.g. 8k tokens)\nFIFO Queue\nRecall Storage\nRead via Functions\nWrite via Queue Manager\nRead via Functions\nWrite via Functions\nPrompt Tokens Completion Tokens\nFunction Executor Queue ManagerArchival Storage\nFigure 3. In MemGPT, a fixed-context LLM processor is augmented with a hierarchical memory system and functions that let it manage\nits own memory. The LLM\u2019s prompt tokens (inputs), or main context, consist of the system instructions, working context, and a FIFO\nqueue. The LLM completion tokens (outputs) are interpreted as function calls by the function executor. MemGPT uses functions to\nmove data between main context and external context (the archival and recall storage databases). The LLM can request immediate",
+        "out information between context windows (analogous to\n\u201cmain memory\u201d in operating systems) and external storage,\nsimilar to hierarchical memory in traditional OSes. In addition, function calls can be leveraged to manage control\nflow between context management, response generation,\nand user interactions. This allows for an agent to choose\nto iteratively modify what is in its context for a single task,\nthereby more effectively utilizing its limited context.\nIn MemGPT, we treat context windows as a constrained\nmemory resource, and design a memory hiearchy for LLMs\nanalogous to memory tiers used in traditional OSes (Patterson et al., 1988). Applications in traditional OSes interact\n1\narXiv:2310.08560v2 [cs.AI] 12 Feb 2024"
+      ],
+      "chunk_ids": [
+        "2310.08560:p2:c1",
+        "2310.08560:p1:c0",
+        "2310.08560:p2:c5",
+        "2310.08560:p3:c0",
+        "2310.08560:p1:c4"
+      ],
+      "model": "gemini:gemini-3.5-flash-lite",
+      "retrieval_ms": 115.20970900164684,
+      "llm_ms": 974.7077919964795,
+      "ttft_ms": 875.2751249994617,
+      "total_ms": 1207.618000000366,
+      "cost_usd": 0.000669,
+      "faithfulness": null,
+      "answer_relevancy": null,
+      "context_precision": null,
+      "context_recall": null
+    },
+    {
+      "id": "q17",
+      "question": "What architecture does 'Attention Is All You Need' propose, and what translation result does it report?",
+      "reference": "It proposes the Transformer, a sequence transduction model based solely on attention mechanisms (multi-head self-attention in an encoder-decoder structure) that dispenses with recurrence and convolutions, achieving 28.4 BLEU on the WMT 2014 English-to-German translation task.",
+      "source_arxiv_id": "1706.03762",
+      "response": "Based on the provided context, the paper \"Attention Is All You Need\" proposes the Transformer, which is described as the first transduction model relying entirely on self-attention [S2]. However, the provided corpus does not contain information about the specific translation results reported by the paper; therefore, that detail cannot be found in the corpus.",
+      "contexts": [
+        "\u0141 ukasz Kaiser, and Illia Polosukhin. Attention is all you need. In I. Guyon, U. V . Luxburg,\nS. Bengio, H. Wallach, R. Fergus, S. Vishwanathan, and R. Garnett, editors,Advances in Neural\nInformation Processing Systems 30, pages 5998\u20136008. Curran Associates, Inc., 2017. URL\nhttp://papers.nips.cc/paper/7181-attention-is-all-you-need.pdf .\n[59] Ashwin Vijayakumar, Michael Cogswell, Ramprasaath Selvaraju, Qing Sun, Stefan Lee, David\nCrandall, and Dhruv Batra. Diverse beam search for improved description of complex scenes.\nAAAI Conference on Arti\ufb01cial Intelligence, 2018. URL https://www.aaai.org/ocs/index.\nphp/AAAI/AAAI18/paper/view/17329.\n[60] Alex Wang, Amanpreet Singh, Julian Michael, Felix Hill, Omer Levy, and Samuel Bowman.\nGLUE: A multi-task benchmark and analysis platform for natural language understanding.\nIn Proceedings of the 2018 EMNLP Workshop BlackboxNLP: Analyzing and Interpreting\nNeural Networks for NLP, pages 353\u2013355, Brussels, Belgium, November 2018. Association for",
+        "reduced to a constant number of operations, albeit at the cost of reduced effective resolution due\nto averaging attention-weighted positions, an effect we counteract with Multi-Head Attention as\ndescribed in section 3.2.\nSelf-attention, sometimes called intra-attention is an attention mechanism relating different positions\nof a single sequence in order to compute a representation of the sequence. Self-attention has been\nused successfully in a variety of tasks including reading comprehension, abstractive summarization,\ntextual entailment and learning task-independent sentence representations [4, 27, 28, 22].\nEnd-to-end memory networks are based on a recurrent attention mechanism instead of sequencealigned recurrence and have been shown to perform well on simple-language question answering and\nlanguage modeling tasks [34].\nTo the best of our knowledge, however, the Transformer is the first transduction model relying",
+        "CorpusID:254877499.\nAshish Vaswani, Noam Shazeer, Niki Parmar, Jakob\nUszkoreit, Llion Jones, Aidan N Gomez, \u0141ukasz Kaiser,\nand Illia Polosukhin. Attention is all you need.Advances\nin neural information processing systems , 30, 2017.\nSinong Wang, Belinda Z Li, Madian Khabsa, Han Fang,\nand Hao Ma. Linformer: Self-attention with linear complexity. arXiv preprint arXiv:2006.04768, 2020.\nJason Wei, Xuezhi Wang, Dale Schuurmans, Maarten\nBosma, Fei Xia, Ed Chi, Quoc V Le, Denny Zhou,\net al. Chain-of-thought prompting elicits reasoning in\nlarge language models. Advances in Neural Information\nProcessing Systems, 35:24824\u201324837, 2022.\nJing Xu, Arthur Szlam, and Jason Weston. Beyond goldfish\nmemory: Long-term open-domain conversation. arXiv\npreprint arXiv:2107.07567, 2021.\nShunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak\nShafran, Karthik Narasimhan, and Yuan Cao. React:\nSynergizing reasoning and acting in language models.\narXiv preprint arXiv:2210.03629, 2022.",
+        "make the agent align with the human values and\npreferences, and also help to alleviate the hallucination problem. In Inner Monologue [62], the agent\naims to perform high-level natural language instructions in a 3D visual environment. It is given the\ncapability to actively solicit feedback from humans\nregarding scene descriptions. Then, the agent incorporates the human feedback into its prompts,",
+        "C Extended Related Work\nChain-of-thought prompting is a general approach that is inspired by several prior directions: prompting, natural language explanations, program synthesis/execution, numeric and logical reasoning, and\nintermediate language steps.\nC.1 Prompting\nThe recent success of large-scale language models has led to growing interest in improving their\ncapability to perform tasks via prompting (Brown et al. (2020), and see Liu et al. (2021) for a\nsurvey). This paper falls in the category of general prompting approaches, whereby input prompts are\noptimized to allow a single large language model to better perform a variety of tasks (Li and Liang,\n2021; Lester et al., 2021; Reif et al., 2022, inter alia).\nOne recent line of work aims to improve the ability of language models to perform a task by providing\ninstructions that describe the task (Raffel et al., 2020; Wei et al., 2022a; Ouyang et al., 2022; Sanh"
+      ],
+      "chunk_ids": [
+        "2005.11401:p15:c1",
+        "1706.03762:p2:c3",
+        "2310.08560:p10:c2",
+        "2308.11432:p12:c4",
+        "2201.11903:p24:c0"
+      ],
+      "model": "gemini:gemini-3.5-flash-lite",
+      "retrieval_ms": 32.31433300243225,
+      "llm_ms": 731.6225419999682,
+      "ttft_ms": 712.8312080021715,
+      "total_ms": 918.4969170019031,
+      "cost_usd": 0.000598,
+      "faithfulness": null,
+      "answer_relevancy": null,
+      "context_precision": null,
+      "context_recall": null
+    }
+  ]
+}

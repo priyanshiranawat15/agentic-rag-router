@@ -1,0 +1,11 @@
+.env
+.venv
+.git
+__pycache__
+*.pyc
+.pytest_cache
+data/corpus
+docs
+tests
+chroma_index
+data/papers.db

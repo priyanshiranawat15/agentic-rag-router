@@ -1,0 +1,40 @@
+arxiv_id,title,topic
+2005.11401,Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks,rag
+2312.10997,Retrieval-Augmented Generation for Large Language Models: A Survey,rag
+2310.11511,"Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",rag
+2401.15884,Corrective Retrieval Augmented Generation,rag
+2307.03172,Lost in the Middle: How Language Models Use Long Contexts,rag
+2404.16130,From Local to Global: A Graph RAG Approach to Query-Focused Summarization,rag
+2401.18059,RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval,rag
+2305.06983,Active Retrieval Augmented Generation,rag
+2212.14024,"Demonstrate-Search-Predict: Composing Retrieval and Language Models for Knowledge-Intensive NLP",rag
+2212.10496,Precise Zero-Shot Dense Retrieval without Relevance Labels,retrieval
+2004.04906,Dense Passage Retrieval for Open-Domain Question Answering,retrieval
+2208.03299,Atlas: Few-shot Learning with Retrieval Augmented Language Models,retrieval
+2112.04426,Improving language models by retrieving from trillions of tokens,retrieval
+2309.15217,RAGAS: Automated Evaluation of Retrieval Augmented Generation,evaluation
+2308.03688,AgentBench: Evaluating LLMs as Agents,evaluation
+2310.06770,SWE-bench: Can Language Models Resolve Real-World GitHub Issues?,evaluation
+2210.03629,ReAct: Synergizing Reasoning and Acting in Language Models,agents
+2303.11366,Reflexion: Language Agents with Verbal Reinforcement Learning,agents
+2304.03442,Generative Agents: Interactive Simulacra of Human Behavior,agents
+2309.07864,The Rise and Potential of Large Language Model Based Agents: A Survey,agents
+2308.11432,A Survey on Large Language Model based Autonomous Agents,agents
+2310.03714,DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines,agents
+2310.08560,MemGPT: Towards LLMs as Operating Systems,agents
+2308.08155,AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation,multi-agent
+2308.00352,MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework,multi-agent
+2402.01680,Large Language Model based Multi-Agents: A Survey of Progress and Challenges,multi-agent
+2305.14325,Improving Factuality and Reasoning in Language Models through Multiagent Debate,multi-agent
+2302.04761,Toolformer: Language Models Can Teach Themselves to Use Tools,tools
+2303.17580,"HuggingGPT: Solving AI Tasks with ChatGPT and its Friends in Hugging Face",tools
+2307.16789,ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs,tools
+2305.15334,Gorilla: Large Language Model Connected with Massive APIs,tools
+2302.07842,Augmented Language Models: a Survey,tools
+2112.09332,WebGPT: Browser-assisted question-answering with human feedback,tools
+2201.11903,Chain-of-Thought Prompting Elicits Reasoning in Large Language Models,reasoning
+2305.10601,Tree of Thoughts: Deliberate Problem Solving with Large Language Models,reasoning
+2203.11171,Self-Consistency Improves Chain of Thought Reasoning in Language Models,reasoning
+1706.03762,Attention Is All You Need,foundation
+2005.14165,Language Models are Few-Shot Learners,foundation
+2203.02155,Training language models to follow instructions with human feedback,foundation

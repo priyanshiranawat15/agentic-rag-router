@@ -1,0 +1,37 @@
+# Exact pins (verified together on Python 3.13; `pip check` clean). Do not loosen to >= or ~=.
+# Linux/Docker installs the CPU-only torch wheel first (see Dockerfile); on macOS plain `pip install -r` works.
+fastapi==0.143.2
+uvicorn==0.54.0
+starlette==1.8.0
+pydantic==2.14.1
+httpx==0.28.1
+python-dotenv==1.2.4
+
+# Orchestration + RAG
+langgraph==1.2.15
+langchain==1.4.6
+langchain-core==1.6.11
+langchain-text-splitters==1.1.3
+langchain-chroma==1.1.0
+chromadb==1.5.9
+pypdf==6.20.1
+sentence-transformers==6.1.0
+transformers==5.20.0
+torch==2.14.1
+
+# LLM providers (Gemini + NVIDIA NIM via OpenAI-compatible API; OpenAI/Anthropic optional)
+langchain-google-genai==4.4.2
+langchain-openai==1.1.9
+openai==1.109.1
+langchain-anthropic==1.7.6
+
+# Tavily Remote MCP
+langchain-mcp-adapters==0.3.2
+mcp==1.30.0
+
+# Evaluation (RAGAS) and tests
+ragas==0.4.3
+langchain-community==0.4.2
+datasets==5.1.0
+pandas==3.0.6
+pytest==9.1.1

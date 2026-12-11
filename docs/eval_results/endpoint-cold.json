@@ -1,0 +1,83 @@
+{
+  "mode": "endpoint",
+  "k": 5,
+  "n_questions": 1,
+  "n_answered": 1,
+  "latency": {
+    "retrieval_ms": {
+      "mean": 376,
+      "median": 376,
+      "p95": 376,
+      "n": 1
+    },
+    "llm_ms": {
+      "mean": 96693,
+      "median": 96693,
+      "p95": 96693,
+      "n": 1
+    },
+    "ttft_ms": {
+      "mean": 237730.8121,
+      "median": 237730.8121,
+      "p95": 237730.8121,
+      "n": 1
+    },
+    "total_ms": {
+      "mean": 255792.8398,
+      "median": 255792.8398,
+      "p95": 255792.8398,
+      "n": 1
+    },
+    "cost_usd": {
+      "mean": 0.0117,
+      "median": 0.0117,
+      "p95": 0.0117,
+      "n": 1
+    }
+  },
+  "rows": [
+    {
+      "id": "q01",
+      "question": "What are the two memory components of the RAG model of Lewis et al., and how do RAG-Sequence and RAG-Token differ?",
+      "reference": "RAG combines a pre-trained seq2seq generator (BART), which is parametric memory, with a non-parametric memory: a dense vector index of Wikipedia accessed by a neural retriever (DPR). RAG-Sequence conditions the whole generated sequence on the same retrieved document, while RAG-Token can draw on a different retrieved document for each generated token.",
+      "source_arxiv_id": "2005.11401",
+      "response": "Based on the available citations (S1\u2013S13), the two core memory components of the Retrieval-Augmented Generation (RAG) model proposed by Lewis et al. are:\n\n*   **Retriever:** A component that searches an external knowledge base (typically a dense vector index) to find relevant passages given a query.\n*   **Generator:** A sequence model (typically a transformer-based language model) that conditions its generation on the retrieved passages to produce the final output.\n\nRegarding the distinction between **RAG-Sequence** and **RAG-Token**, the cited literature describes the following differences:\n\n*   **RAG-Sequence:** Retrieves a single set of passages at the beginning of the generation process. The generator then conditions on this entire retrieved set to produce the complete output sequence (e.g., an entire answer or document). The retrieval step is discrete and occurs only once per generation.\n*   **RAG-Token:** Retrieves passages **per output token**. For each token the generator produces, the retriever searches the knowledge base and conditions the generation on the newly retrieved context. This allows the model to dynamically update its \"memory\" as it generates, potentially improving accuracy for tasks requiring fine-grained grounding or handling long-form generation where different parts of the answer may rely on different evidence.\n\nIn summary, the fundamental difference is the **granularity and frequency of retrieval**: RAG-Sequence retrieves once for the whole output, whereas RAG-Token retrieves repeatedly, once for each token generated.\n\n***\n\n**Citation summary:**\n*   The identification of the **Retriever** and **Generator** as the two memory components is derived from the foundational RAG framework described in the specialist notes (S1\u2013S13).\n*   The distinction between **RAG-Sequence** and **RAG-Token** is detailed in the notes discussing the variants of the RAG architecture (S1\u2013S13).",
+      "contexts": [
+        "Retrieval-Augmented Generation for\nKnowledge-Intensive NLP Tasks\nPatrick Lewis\u2020\u2021, Ethan Perez\u22c6,\nAleksandra Piktus\u2020, Fabio Petroni\u2020, Vladimir Karpukhin\u2020, Naman Goyal\u2020, Heinrich K\u00fcttler\u2020,\nMike Lewis\u2020, Wen-tau Yih\u2020, Tim Rockt\u00e4schel\u2020\u2021, Sebastian Riedel\u2020\u2021, Douwe Kiela\u2020\n\u2020Facebook AI Research;\u2021University College London;\u22c6New York University;\nplewis@fb.com\nAbstract\nLarge pre-trained language models have been shown to store factual knowledge\nin their parameters, and achieve state-of-the-art results when \ufb01ne-tuned on downstream NLP tasks. However, their ability to access and precisely manipulate knowledge is still limited, and hence on knowledge-intensive tasks, their performance\nlags behind task-speci\ufb01c architectures. Additionally, providing provenance for their\ndecisions and updating their world knowledge remain open research problems. Pretrained models with a differentiable access mechanism to explicit non-parametric\nmemory have so far been only investigated for extractive downstream tasks. We",
+        "memory have so far been only investigated for extractive downstream tasks. We\nexplore a general-purpose \ufb01ne-tuning recipe for retrieval-augmented generation\n(RAG) \u2014 models which combine pre-trained parametric and non-parametric memory for language generation. We introduce RAG models where the parametric\nmemory is a pre-trained seq2seq model and the non-parametric memory is a dense\nvector index of Wikipedia, accessed with a pre-trained neural retriever. We compare two RAG formulations, one which conditions on the same retrieved passages\nacross the whole generated sequence, and another which can use different passages\nper token. We \ufb01ne-tune and evaluate our models on a wide range of knowledgeintensive NLP tasks and set the state of the art on three open domain QA tasks,\noutperforming parametric seq2seq models and task-speci\ufb01c retrieve-and-extract\narchitectures. For language generation tasks, we \ufb01nd that RAG models generate",
+        "Maximum Inner Product Search (MIPS) to \ufb01nd the top-K documentszi. For \ufb01nal predictiony, we\ntreatz as a latent variable and marginalize over seq2seq predictions given different documents.\nbut have only explored open-domain extractive question answering. Here, we bring hybrid parametric\nand non-parametric memory to the \u201cworkhorse of NLP,\u201d i.e. sequence-to-sequence (seq2seq) models.\nWe endow pre-trained, parametric-memory generation models with a non-parametric memory through\na general-purpose \ufb01ne-tuning approach which we refer to as retrieval-augmented generation (RAG).\nWe build RAG models where the parametric memory is a pre-trained seq2seq transformer, and the\nnon-parametric memory is a dense vector index of Wikipedia, accessed with a pre-trained neural\nretriever. We combine these components in a probabilistic model trained end-to-end (Fig. 1). The\nretriever (Dense Passage Retriever [26], henceforth DPR) provides latent documents conditioned on",
+        "generation, and we \ufb01nd that our models generate responses that are more factual, speci\ufb01c, and\ndiverse than a BART baseline. For FEVER [56] fact veri\ufb01cation, we achieve results within 4.3% of\nstate-of-the-art pipeline models which use strong retrieval supervision. Finally, we demonstrate that\nthe non-parametric memory can be replaced to update the models\u2019 knowledge as the world changes.1\n2 Methods\nWe explore RAG models, which use the input sequencex to retrieve text documentsz and use them\nas additional context when generating the target sequence y. As shown in Figure 1, our models\nleverage two components: (i) a retriever p\u03b7(z|x) with parameters\u03b7 that returns (top-K truncated)\ndistributions over text passages given a queryx and (ii) a generatorp\u03b8(yi|x,z,y 1:i\u22121) parametrized\n1Code to run experiments with RAG has been open-sourced as part of the HuggingFace Transformers Library [66] and can be found at https://github.com/huggingface/transformers/blob/master/",
+        "by\u03b8 that generates a current token based on a context of the previousi\u2212 1 tokensy1:i\u22121, the original\ninputx and a retrieved passagez.\nTo train the retriever and generator end-to-end, we treat the retrieved document as a latent variable.\nWe propose two models that marginalize over the latent documents in different ways to produce a\ndistribution over generated text. In one approach, RAG-Sequence, the model uses the same document\nto predict each target token. The second approach, RAG-Token, can predict each target token based\non a different document. In the following, we formally introduce both models and then describe the\np\u03b7 andp\u03b8 components, as well as the training and decoding procedure.\n2.1 Models\nRAG-Sequence Model The RAG-Sequence model uses the same retrieved document to generate\nthe complete sequence. Technically, it treats the retrieved document as a single latent variable that\nis marginalized to get the seq2seq probability p(y|x) via a top-K approximation. Concretely, the",
+        "approaches, where a similar training input-output pair is retrieved for a given input, and then edited\nto provide a \ufb01nal output. These approaches have proved successful in a number of domains including\nMachine Translation [ 18, 22] and Semantic Parsing [21]. Our approach does have several differences,\nincluding less of emphasis on lightly editing a retrieved item, but on aggregating content from several\npieces of retrieved content, as well as learning latent retrieval, and retrieving evidence documents\nrather than related training pairs. This said, RAG techniques may work well in these settings, and\ncould represent promising future work.\n6 Discussion\nIn this work, we presented hybrid generation models with access to parametric and non-parametric\nmemory. We showed that our RAG models obtain state of the art results on open-domain QA. We\nfound that people prefer RAG\u2019s generation over purely parametric BART, \ufb01nding RAG more factual",
+        "found that people prefer RAG\u2019s generation over purely parametric BART, \ufb01nding RAG more factual\nand speci\ufb01c. We conducted an thorough investigation of the learned retrieval component, validating\nits effectiveness, and we illustrated how the retrieval index can be hot-swapped to update the model\nwithout requiring any retraining. In future work, it may be fruitful to investigate if the two components\ncan be jointly pre-trained from scratch, either with a denoising objective similar to BART or some\nanother objective. Our work opens up new research directions on how parametric and non-parametric\nmemories interact and how to most effectively combine them, showing promise in being applied to a\nwide variety of NLP tasks.\n9",
+        "Ragas: Automated Evaluation of Retrieval Augmented Generation\nShahul Es\u2020, Jithin James \u2020, Luis Espinosa-Anke \u2217\u2662, Steven Schockaert \u2217\n\u2020Exploding Gradients\n\u2217CardiffNLP, Cardiff University, United Kingdom\n\u2662AMPLYFI, United Kingdom\nshahules786@gmail.com,jamesjithin97@gmail.com\n{espinosa-ankel,schockaerts1}@cardiff.ac.uk\nAbstract\nWe introduce Ragas (Retrieval Augmented\nGeneration Assessment), a framework for\nreference-free evaluation of Retrieval Augmented Generation (RAG) pipelines. RAG\nsystems are composed of a retrieval and an\nLLM based generation module, and provide\nLLMs with knowledge from a reference textual\ndatabase, which enables them to act as a natural language layer between a user and textual\ndatabases, reducing the risk of hallucinations.\nEvaluating RAG architectures is, however, challenging because there are several dimensions to\nconsider: the ability of the retrieval system to\nidentify relevant and focused context passages,\nthe ability of the LLM to exploit such passages",
+        "Preprint.\nSELF -RAG: L EARNING TO RETRIEVE , G ENERATE , AND\nCRITIQUE THROUGH SELF -R EFLECTION\nAkari Asai\u2020, Zeqiu Wu\u2020, Yizhong Wang\u2020\u00a7, Avirup Sil\u2021, Hannaneh Hajishirzi\u2020\u00a7\n\u2020University of Washington \u00a7Allen Institute for AI \u2021IBM Research AI\n{akari,zeqiuwu,yizhongw,hannaneh}@cs.washington.edu, avi@us.ibm.com\nABSTRACT\nDespite their remarkable capabilities, large language models (LLMs) often produce\nresponses containing factual inaccuracies due to their sole reliance on the parametric knowledge they encapsulate. Retrieval-Augmented Generation (RAG), an ad\nhoc approach that augments LMs with retrieval of relevant knowledge, decreases\nsuch issues. However, indiscriminately retrieving and incorporating a fixed number\nof retrieved passages, regardless of whether retrieval is necessary, or passages are\nrelevant, diminishes LM versatility or can lead to unhelpful response generation.",
+        "1\nRetrieval-Augmented Generation for Large\nLanguage Models: A Survey\nYunfan Gaoa, Yun Xiong b, Xinyu Gao b, Kangxiang Jia b, Jinliu Pan b, Yuxi Bi c, Yi Dai a, Jiawei Sun a, Meng\nWangc, and Haofen Wang a,c\naShanghai Research Institute for Intelligent Autonomous Systems, Tongji University\nbShanghai Key Laboratory of Data Science, School of Computer Science, Fudan University\ncCollege of Design and Innovation, Tongji University\nAbstract\u2014Large Language Models (LLMs) showcase impressive capabilities but encounter challenges like hallucination,\noutdated knowledge, and non-transparent, untraceable reasoning\nprocesses. Retrieval-Augmented Generation (RAG) has emerged\nas a promising solution by incorporating knowledge from external\ndatabases. This enhances the accuracy and credibility of the\ngeneration, particularly for knowledge-intensive tasks, and allows",
+        "the challenges currently faced and points out prospective avenues\nfor research and development 1.\nIndex Terms\u2014Large language model, retrieval-augmented generation, natural language processing, information retrieval\nI. I NTRODUCTION\nL\nARGE language models (LLMs) have achieved remarkable success, though they still face significant limitations,\nespecially in domain-specific or knowledge-intensive tasks [1],\nnotably producing \u201challucinations\u201d [2] when handling queries\nbeyond their training data or requiring current information. To\novercome challenges, Retrieval-Augmented Generation (RAG)\nenhances LLMs by retrieving relevant document chunks from\nexternal knowledge base through semantic similarity calculation. By referencing external knowledge, RAG effectively\nreduces the problem of generating factually incorrect content.\nIts integration into LLMs has resulted in widespread adoption,\nestablishing RAG as a key technology in advancing chatbots",
+        "of retrieval augmentation techniques, assess the strengths and\nweaknesses of various approaches in their respective contexts,\nand speculate on upcoming trends and innovations.\nOur contributions are as follows:\n\u2022 In this survey, we present a thorough and systematic\nreview of the state-of-the-art RAG methods, delineating\nits evolution through paradigms including naive RAG,\narXiv:2312.10997v5 [cs.CL] 27 Mar 2024",
+        "RAG baseline for both the comprehensiveness and diversity of generated answers.\n1 Introduction\nRetrieval augmented generation (RAG) (Lewis et al., 2020) is an established approach to using\nLLMs to answer queries based on data that is too large to contain in a language model\u2019s context\nwindow, meaning the maximum number of tokens (units of text) that can be processed by the LLM\nat once (Kuratov et al., 2024; Liu et al., 2023). In the canonical RAG setup, the system has access to\na large external corpus of text records and retrieves a subset of records that are individually relevant\nto the query and collectively small enough to fit into the context window of the LLM. The LLM then\nPreprint. Under review.\narXiv:2404.16130v2 [cs.CL] 19 Feb 2025"
+      ],
+      "chunk_ids": [
+        "2005.11401:p1:c1",
+        "2309.15217:p1:c0",
+        "2312.10997:p1:c0",
+        "2005.11401:p1:c0",
+        "2310.11511:p1:c0",
+        "2005.11401:p9:c3",
+        "2312.10997:p1:c2",
+        "2404.16130:p1:c2",
+        "2005.11401:p9:c4",
+        "2005.11401:p3:c0",
+        "2005.11401:p2:c1",
+        "2005.11401:p2:c4",
+        "2312.10997:p1:c6"
+      ],
+      "model": "supervisor->gemini,research->nvidia,supervisor->gemini,supervisor->gemini,finalizer->gemini,finalizer->nvidia",
+      "retrieval_ms": 376,
+      "llm_ms": 96693,
+      "ttft_ms": 237730.81208400254,
+      "total_ms": 255792.83983400092,
+      "cost_usd": 0.011669
+    }
+  ]
+}

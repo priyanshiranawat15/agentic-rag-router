@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+chroma_index/
+data/corpus/
+data/papers.db
+docs/eval_results/*.tmp
+.DS_Store

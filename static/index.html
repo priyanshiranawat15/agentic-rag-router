@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic RAG Router</title>
+<style>
+  :root {
+    --bg: #0f1419; --panel: #161c24; --panel2: #1c2430; --border: #2a3441; --text: #e6edf3;
+    --muted: #8b98a8; --accent: #58a6ff; --ok: #3fb950; --warn: #d29922; --err: #f85149;
+    --route: #a371f7; --llm: #f0883e; --rag: #3fb950; --mcp: #39c5cf; --tool: #8b98a8;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: var(--bg); color: var(--text); font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; display: flex; flex-direction: column; }
+  header { display: flex; align-items: center; gap: 12px; padding: 10px 18px; border-bottom: 1px solid var(--border); background: var(--panel); }
+  header h1 { font-size: 15px; margin: 0; font-weight: 600; white-space: nowrap; }
+  header .sub { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  @media (max-width: 900px) { header .sub { display: none; } }
+  header .spacer { flex: 1; }
+  #status { font-size: 12px; white-space: nowrap; padding: 2px 8px; border-radius: 10px; background: var(--panel2); color: var(--muted); }
+  #status.ok { color: var(--ok); } #status.bad { color: var(--err); }
+  button { background: var(--panel2); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 6px 12px; cursor: pointer; font: inherit; }
+  button:hover:not(:disabled) { border-color: var(--accent); }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  button.primary { background: var(--accent); color: #04121f; border-color: var(--accent); font-weight: 600; }
+  main { flex: 1; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); min-height: 0; }
+  @media (max-width: 900px) { main { grid-template-columns: minmax(0,1fr); grid-template-rows: minmax(0,1.2fr) minmax(0,1fr); }
+    .left { border-right: none; border-bottom: 1px solid var(--border); } }
+  section { display: flex; flex-direction: column; min-height: 0; min-width: 0; overflow: hidden; }
+  .left { border-right: 1px solid var(--border); }
+  #chat { flex: 1; overflow-y: auto; padding: 16px 18px; }
+  .msg { margin-bottom: 18px; }
+  .msg .who { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 4px; }
+  .msg.user .body { background: var(--panel2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; white-space: pre-wrap; }
+  .msg.assistant .body { padding: 2px 0; word-wrap: break-word; }
+  .body p { margin: 0 0 .7em; } .body ul, .body ol { margin: 0 0 .7em 1.2em; padding: 0; }
+  .body pre { background: #0b0f14; border: 1px solid var(--border); border-radius: 6px; padding: 10px; overflow-x: auto; }
+  .body code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; }
+  .body :not(pre) > code { background: var(--panel2); padding: 1px 5px; border-radius: 4px; }
+  a { color: var(--accent); }
+  a.cite { text-decoration: none; font-size: 11px; font-weight: 600; padding: 0 4px; border-radius: 4px; background: rgba(88,166,255,.15); vertical-align: super; }
+  a.cite.web { background: rgba(57,197,207,.15); color: var(--mcp); }
+  .routecard { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; font-size: 12.5px; }
+  .routecard summary { cursor: pointer; color: var(--muted); }
+  .routecard .row { display: flex; gap: 8px; align-items: baseline; margin-top: 5px; flex-wrap: wrap; }
+  .pill { font-size: 11px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--border); white-space: nowrap; }
+  .pill.agent { color: var(--route); border-color: var(--route); }
+  .pill.llm { color: var(--llm); border-color: var(--llm); }
+  .pill.dim { color: var(--muted); }
+  .metrics { color: var(--muted); font-size: 12px; margin-top: 6px; }
+  .err { color: var(--err); }
+  #examples { max-height: 96px; overflow-y: auto; padding: 0 18px 8px; display: flex; gap: 6px; flex-wrap: wrap; }
+  #examples button { font-size: 12px; padding: 3px 9px; color: var(--muted); }
+  form { display: flex; gap: 8px; padding: 10px 18px 14px; border-top: 1px solid var(--border); background: var(--panel); }
+  textarea { flex: 1; resize: none; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font: inherit; height: 52px; }
+  textarea:focus { outline: none; border-color: var(--accent); }
+  .tabs { display: flex; border-bottom: 1px solid var(--border); background: var(--panel); }
+  .tabs button { border: none; border-radius: 0; background: transparent; padding: 10px 16px; color: var(--muted); border-bottom: 2px solid transparent; }
+  .tabs button.active { color: var(--text); border-bottom-color: var(--accent); }
+  .tabs .count { font-size: 11px; color: var(--muted); margin-left: 4px; }
+  .pane { flex: 1; overflow-y: auto; padding: 12px 14px; display: none; }
+  .pane.active { display: block; }
+  .tr { border-left: 3px solid var(--tool); padding: 4px 0 4px 10px; margin-bottom: 8px; font-size: 12.5px; }
+  .tr .head { display: flex; gap: 8px; align-items: center; }
+  .tr .t { color: var(--muted); font-size: 11px; margin-left: auto; font-variant-numeric: tabular-nums; }
+  .tr .detail { color: var(--muted); margin-top: 2px; word-break: break-word; }
+  .tr .detail b { color: var(--text); font-weight: 500; }
+  .tr.agent_route { border-color: var(--route); } .tr.llm_route { border-color: var(--llm); }
+  .tr.rag_retrieval { border-color: var(--rag); } .tr.mcp_tool_call { border-color: var(--mcp); }
+  .tr.agent_error { border-color: var(--err); } .tr.state_update, .tr.llm_usage { opacity: .75; }
+  .badge { font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; padding: 1px 7px; border-radius: 4px; color: #04121f; background: var(--tool); }
+  .badge.agent_route { background: var(--route); } .badge.llm_route { background: var(--llm); }
+  .badge.rag_retrieval { background: var(--rag); } .badge.mcp_tool_call { background: var(--mcp); }
+  .badge.agent_error { background: var(--err); color: #fff; }
+  table.cand { border-collapse: collapse; margin-top: 4px; width: 100%; font-size: 11.5px; }
+  table.cand td, table.cand th { border: 1px solid var(--border); padding: 2px 6px; text-align: left; }
+  table.cand tr.chosen td { background: rgba(240,136,62,.15); }
+  table.cand tr.na td { color: var(--muted); }
+  .cit { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; font-size: 12.5px; }
+  .cit.flash { border-color: var(--accent); }
+  .cit .snip { color: var(--muted); margin-top: 4px; font-size: 12px; max-height: 5.5em; overflow: hidden; }
+  .cit .tag { font-weight: 700; color: var(--accent); margin-right: 6px; }
+  .empty { color: var(--muted); font-size: 13px; padding: 8px 2px; }
+  .filter { margin-bottom: 8px; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Agentic RAG Router</h1>
+  <span class="sub">LangGraph supervisor · Chroma RAG · Tavily MCP · multi-provider routing</span>
+  <span class="spacer"></span>
+  <span id="status">connecting…</span>
+  <button id="reset" type="button">Reset</button>
+</header>
+<main>
+  <section class="left">
+    <div id="chat"></div>
+    <div id="examples"></div>
+    <form id="form">
+      <textarea id="q" placeholder="Ask about LLM agents, RAG, tool use… or ask for the latest news, a paper summary, a data query, or code help. (Enter to send, Shift+Enter for newline)"></textarea>
+      <button id="send" class="primary" type="submit">Send</button>
+    </form>
+  </section>
+  <section class="right">
+    <div class="tabs">
+      <button data-tab="trace" class="active">Trace<span class="count" id="c-trace"></span></button>
+      <button data-tab="cites">Citations<span class="count" id="c-cites"></span></button>
+      <button data-tab="models">Models</button>
+    </div>
+    <div id="pane-trace" class="pane active"><div class="empty">Orchestration trace for the latest turn appears here.</div></div>
+    <div id="pane-cites" class="pane"><div class="empty">Citations for RAG / web sources appear here.</div></div>
+    <div id="pane-models" class="pane"><div class="empty">Loading…</div></div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const chat = $("chat"), form = $("form"), q = $("q"), send = $("send");
+  const traceEl = $("pane-trace"), citesEl = $("pane-cites"), modelsEl = $("pane-models");
+  const sessionId = (crypto.randomUUID && crypto.randomUUID()) || String(Date.now());
+  let history = [];         // client-held conversation memory (the server is stateless)
+  let busy = false, controller = null;
+
+  const EXAMPLES = [
+    "How does Self-RAG decide when to retrieve, and how does it differ from standard RAG?",
+    "What is the latest news about LangGraph?",
+    "Summarize the ReAct paper.",
+    "How many papers per topic are in the corpus, and which has the most pages?",
+    "Explain how the router in this codebase picks a model.",
+  ];
+
+  // ---------- helpers ----------
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const fmtT = (t) => (t == null ? "" : t.toFixed(2) + "s");
+
+  // Minimal, XSS-safe markdown: everything is escaped first, then a small set of constructs is re-introduced.
+  function md(text) {
+    const blocks = [];
+    let s = esc(text).replace(/```(\w*)\n([\s\S]*?)```/g, (_, lang, code) => {
+      blocks.push(`<pre><code>${code.replace(/\n$/, "")}</code></pre>`);
+      return `\u0000${blocks.length - 1}\u0000`;
+    });
+    s = s.replace(/`([^`\n]+)`/g, "<code>$1</code>")
+         .replace(/\*\*([^*\n]+)\*\*/g, "<b>$1</b>")
+         .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+         .replace(/\[((?:S|W)\d+)\]/g, (_, tag) => `<a class="cite ${tag[0] === "W" ? "web" : ""}" href="#cit-${tag}" data-tag="${tag}">${tag}</a>`);
+    const out = []; let list = null;
+    for (const line of s.split("\n")) {
+      const li = line.match(/^\s*(?:[-*•]|\d+\.)\s+(.*)$/);
+      if (li) { const type = /^\s*\d+\./.test(line) ? "ol" : "ul"; if (list !== type) { if (list) out.push(`</${list}>`); out.push(`<${type}>`); list = type; } out.push(`<li>${li[1]}</li>`); continue; }
+      if (list) { out.push(`</${list}>`); list = null; }
+      if (/^#{1,4}\s+/.test(line)) out.push(`<p><b>${line.replace(/^#{1,4}\s+/, "")}</b></p>`);
+      else if (line.trim() === "") out.push("");
+      else out.push(`<p>${line}</p>`);
+    }
+    if (list) out.push(`</${list}>`);
+    return out.join("\n").replace(/\u0000(\d+)\u0000/g, (_, i) => blocks[+i]);
+  }
+
+  // ---------- rendering ----------
+  function addMsg(role, html) {
+    const d = document.createElement("div");
+    d.className = "msg " + role;
+    d.innerHTML = `<div class="who">${role === "user" ? "You" : "Assistant"}</div>${role === "assistant" ? "" : ""}<div class="body">${html}</div>`;
+    chat.appendChild(d); chat.scrollTop = chat.scrollHeight;
+    return d;
+  }
+
+  const KIND_LABEL = { agent_route: "agent route", llm_route: "llm route", rag_retrieval: "rag retrieval", mcp_tool_call: "mcp tool call",
+    tool_call: "tool call", agent_start: "agent start", agent_done: "agent done", agent_error: "error", state_update: "state", llm_usage: "usage", turn_start: "turn" };
+
+  function traceDetail(e) {
+    switch (e.kind) {
+      case "agent_route":
+        return `<b>supervisor → ${esc(e.to)}</b> (step ${e.step}, complexity <b>${esc(e.complexity)}</b>, decided by ${esc(e.decided_by)})<br>${esc(e.reason)}`
+          + `<br>state: completed=[${(e.state?.completed || []).map(esc).join(", ")}] errors=[${(e.state?.errors || []).map(esc).join(", ")}]`
+          + (e.instruction ? `<br>instruction: ${esc(e.instruction)}` : "");
+      case "llm_route": {
+        let h = `<b>${esc(e.agent)}</b> · ${esc(e.task || "")}${e.complexity ? "/" + esc(e.complexity) : ""} → <b>${esc(e.provider)}:${esc(e.model)}</b> `
+          + `<span class="pill dim">${esc(e.dimension)}</span><br>${esc(e.reason)}`;
+        if (e.candidates) {
+          h += `<table class="cand"><tr><th>model</th><th>cap</th><th>est $</th><th>eligible</th></tr>` + e.candidates.map((c) =>
+            `<tr class="${c.model === `${e.provider}:${e.model}` ? "chosen" : c.eligible ? "" : "na"}"><td>${esc(c.model)}</td><td>${c.capability}</td><td>${c.est_cost_usd}</td><td>${esc(c.why)}</td></tr>`).join("") + `</table>`;
+        }
+        return h;
+      }
+      case "rag_retrieval":
+        return `query: <b>${esc(e.query)}</b> · k=${e.k} · ${e.latency_ms}ms${e.filter_arxiv_id ? " · paper " + esc(e.filter_arxiv_id) : ""}<br>`
+          + (e.hits || []).map((h) => `${esc(h.tag)} ${esc(h.chunk_id)}${h.score != null ? " (" + h.score + ")" : ""}`).join(" · ");
+      case "mcp_tool_call":
+      case "tool_call":
+        return `<b>${esc(e.agent)}</b> → <b>${esc(e.tool)}</b> ${e.server ? "@" + esc(e.server) : ""} · ${e.latency_ms}ms · ${e.result_chars} chars<br>args: ${esc(e.args)}${e.error ? `<br><span class="err">${esc(e.error)}</span>` : ""}`;
+      case "agent_start": return `<b>${esc(e.agent)}</b> started: ${esc(e.instruction)}`;
+      case "agent_done": return `<b>${esc(e.agent)}</b> finished on ${esc(e.model)} · tools: [${(e.tools_used || []).map(esc).join(", ")}]`;
+      case "agent_error": return `<b>${esc(e.agent)}</b>: <span class="err">${esc(e.error)}</span><br>recovery: ${esc(e.recovery || "")}`;
+      case "state_update": return `node <b>${esc(e.node)}</b> updated ${Object.entries(e.changed || {}).map(([k, v]) => `${esc(k)}=${esc(JSON.stringify(v))}`).join(", ")}`;
+      case "llm_usage": return `${esc(e.agent)} · ${esc(e.provider)}:${esc(e.model)} · in ${e.input_tokens} / out ${e.output_tokens} tok · ~$${e.est_cost_usd} · ${e.latency_s}s`;
+      case "turn_start": return `query: ${esc(e.query)}`;
+      default: return esc(JSON.stringify(e));
+    }
+  }
+
+  function addTrace(e) {
+    if (traceEl.querySelector(".empty")) traceEl.innerHTML = "";
+    const d = document.createElement("div");
+    d.className = "tr " + e.kind;
+    d.innerHTML = `<div class="head"><span class="badge ${e.kind}">${esc(KIND_LABEL[e.kind] || e.kind)}</span><span class="t">${fmtT(e.t)}</span></div><div class="detail">${traceDetail(e)}</div>`;
+    traceEl.appendChild(d);
+    $("c-trace").textContent = `(${traceEl.children.length})`;
+    if ($("pane-trace").classList.contains("active")) traceEl.scrollTop = traceEl.scrollHeight;
+  }
+
+  function addCitation(c) {
+    if (citesEl.querySelector(".empty")) citesEl.innerHTML = "";
+    if (document.getElementById("cit-" + c.tag)) return;
+    const d = document.createElement("div");
+    d.className = "cit"; d.id = "cit-" + c.tag;
+    const link = c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.type === "rag" ? "arXiv:" + c.source_id : c.url)}</a>` : "";
+    d.innerHTML = `<div><span class="tag">[${esc(c.tag)}]</span><b>${esc(c.title)}</b></div>`
+      + `<div>${link}${c.page ? ` · page ${esc(c.page)}` : ""}${c.score != null ? ` · similarity ${esc(c.score)}` : ""}</div>`
+      + (c.chunk_id ? `<div class="detail" style="color:var(--muted);font-size:11px">chunk id: ${esc(c.chunk_id)}</div>` : "")
+      + (c.snippet ? `<div class="snip">“${esc(c.snippet)}…”</div>` : "");
+    citesEl.appendChild(d);
+    $("c-cites").textContent = `(${citesEl.querySelectorAll(".cit").length})`;
+  }
+
+  function routeSummary(card, routes, agents) {
+    // Compact "who got the query, on which LLM, and why" card shown under every answer.
+    const rows = [];
+    for (const a of agents) rows.push(`<div class="row"><span class="pill agent">supervisor → ${esc(a.to)}</span><span>${esc(a.reason)}</span></div>`);
+    for (const r of routes) rows.push(`<div class="row"><span class="pill llm">${esc(r.agent)} → ${esc(r.provider)}:${esc(r.model)}</span><span class="pill dim">${esc(r.dimension)}</span><span>${esc(r.reason)}</span></div>`);
+    card.innerHTML = `<details open><summary>Routing decisions (${agents.length} agent, ${routes.length} LLM)</summary>${rows.join("")}</details>`;
+  }
+
+  // ---------- SSE over fetch() ----------
+  async function* sseEvents(response) {
+    const reader = response.body.getReader();
+    const dec = new TextDecoder();
+    let buf = "";
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true }).replace(/\r\n/g, "\n");
+      let i;
+      while ((i = buf.indexOf("\n\n")) >= 0) {
+        const frame = buf.slice(0, i); buf = buf.slice(i + 2);
+        let ev = "message", data = "";
+        for (const line of frame.split("\n")) {
+          if (line.startsWith("event:")) ev = line.slice(6).trim();
+          else if (line.startsWith("data:")) data += line.slice(5).trim();
+        }
+        if (data) { try { yield [ev, JSON.parse(data)]; } catch { /* ignore malformed frame */ } }
+      }
+    }
+  }
+
+  async function ask(query) {
+    if (busy || !query.trim()) return;
+    busy = true; send.disabled = true; q.disabled = true;
+    traceEl.innerHTML = ""; citesEl.innerHTML = `<div class="empty">No citations yet.</div>`;
+    $("c-trace").textContent = ""; $("c-cites").textContent = "";
+    $("examples").style.display = "none";
+    addMsg("user", esc(query));
+    const msg = addMsg("assistant", "");
+    const body = msg.querySelector(".body");
+    const routeCard = document.createElement("div"); routeCard.className = "routecard";
+    routeCard.innerHTML = `<span style="color:var(--muted)">Routing… (supervisor deciding)</span>`;
+    msg.insertBefore(routeCard, body);
+    const metrics = document.createElement("div"); metrics.className = "metrics"; msg.appendChild(metrics);
+    body.innerHTML = `<span style="color:var(--muted)">thinking…</span>`;
+
+    let answer = "", routes = [], agents = [], started = false;
+    controller = new AbortController();
+    try {
+      const resp = await fetch("/api/chat", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query, session_id: sessionId, history }), signal: controller.signal,
+      });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      for await (const [ev, d] of sseEvents(resp)) {
+        if (ev === "trace") {
+          addTrace(d);
+          if (d.kind === "llm_route" && d.provider) routes.push(d);
+          if (d.kind === "agent_route") agents.push(d);
+          routeSummary(routeCard, routes, agents);
+        } else if (ev === "token") {
+          if (!started) { started = true; body.innerHTML = ""; }
+          answer += d.text; body.innerHTML = md(answer);
+          chat.scrollTop = chat.scrollHeight;
+        } else if (ev === "reset") { answer = ""; body.innerHTML = ""; }
+        else if (ev === "citation") addCitation(d);
+        else if (ev === "error") { body.innerHTML += `<p class="err">Error: ${esc(d.message)}</p>`; }
+        else if (ev === "done") {
+          metrics.textContent = `TTFT ${d.ttft_ms ?? "–"} ms · total ${d.total_ms} ms · retrieval ${d.retrieval_ms} ms · LLM ${d.llm_ms} ms · ${d.llm_calls} LLM calls · ${d.input_tokens}/${d.output_tokens} tok in/out · ~$${d.est_cost_usd}`;
+        }
+      }
+      if (!started && !body.querySelector(".err")) body.innerHTML = `<span class="err">No answer was produced.</span>`;
+      if (answer) { history.push({ role: "user", content: query }, { role: "assistant", content: answer }); history = history.slice(-12); }
+    } catch (err) {
+      if (err.name !== "AbortError") body.innerHTML = `<span class="err">Request failed: ${esc(err.message)}</span>`;
+    } finally {
+      busy = false; send.disabled = false; q.disabled = false; controller = null; q.focus();
+    }
+  }
+
+  // ---------- wiring ----------
+  form.addEventListener("submit", (e) => { e.preventDefault(); const v = q.value; q.value = ""; ask(v); });
+  q.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
+  $("reset").addEventListener("click", () => {
+    if (controller) controller.abort();
+    history = []; chat.innerHTML = ""; $("examples").style.display = "";
+    traceEl.innerHTML = `<div class="empty">Orchestration trace for the latest turn appears here.</div>`;
+    citesEl.innerHTML = `<div class="empty">Citations for RAG / web sources appear here.</div>`;
+    $("c-trace").textContent = ""; $("c-cites").textContent = "";
+    busy = false; send.disabled = false; q.disabled = false;
+  });
+  document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll(".tabs button").forEach((x) => x.classList.toggle("active", x === b));
+    document.querySelectorAll(".pane").forEach((p) => p.classList.toggle("active", p.id === "pane-" + b.dataset.tab));
+  }));
+  chat.addEventListener("click", (e) => {
+    const a = e.target.closest("a.cite"); if (!a) return;
+    e.preventDefault();
+    document.querySelector('.tabs button[data-tab="cites"]').click();
+    const el = document.getElementById("cit-" + a.dataset.tag);
+    if (el) { el.scrollIntoView({ block: "center" }); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1500); }
+  });
+  $("examples").innerHTML = EXAMPLES.map((t) => `<button type="button">${esc(t)}</button>`).join("");
+  $("examples").addEventListener("click", (e) => { if (e.target.tagName === "BUTTON") ask(e.target.textContent); });
+
+  async function loadMeta() {
+    const st = $("status");
+    try {
+      const h = await (await fetch("/api/health")).json();
+      st.textContent = h.status === "ok" ? `ready · ${h.indexed_chunks} chunks · ${h.providers.join("+") || "no LLM keys"}${h.tavily_tools.length ? " · tavily" : ""}` : "warming up…";
+      st.className = h.status === "ok" && h.providers.length ? "ok" : "bad";
+      if (h.status !== "ok") setTimeout(loadMeta, 3000);
+    } catch { st.textContent = "backend unreachable"; st.className = "bad"; }
+    try {
+      const m = await (await fetch("/api/models")).json();
+      modelsEl.innerHTML = `<div class="filter">Routing is cost + capability based: the cheapest model whose capability and context window satisfy the task is chosen. Models whose provider key is missing are never selected.</div>`
+        + `<table class="cand"><tr><th>profile</th><th>provider</th><th>model id</th><th>cap</th><th>ctx</th><th>$/M in</th><th>$/M out</th><th>latency</th><th>active</th></tr>`
+        + m.map((p) => `<tr class="${p.available ? "" : "na"}"><td>${esc(p.key)}</td><td>${esc(p.provider)}</td><td>${esc(p.model_id)}</td><td>${p.capability}</td><td>${(p.context_tokens / 1000) | 0}k</td><td>${p.price_in}</td><td>${p.price_out}</td><td>${esc(p.latency)}</td><td>${p.available ? "yes" : "no key"}</td></tr>`).join("") + `</table>`;
+    } catch { /* ignore */ }
+  }
+  loadMeta();
+})();
+</script>
+</body>
+</html>

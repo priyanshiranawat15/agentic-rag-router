@@ -1,0 +1,146 @@
+[
+  {
+    "id": "q01",
+    "question": "What are the two memory components of the RAG model of Lewis et al., and how do RAG-Sequence and RAG-Token differ?",
+    "reference": "RAG combines a pre-trained seq2seq generator (BART), which is parametric memory, with a non-parametric memory: a dense vector index of Wikipedia accessed by a neural retriever (DPR). RAG-Sequence conditions the whole generated sequence on the same retrieved document, while RAG-Token can draw on a different retrieved document for each generated token.",
+    "source_arxiv_id": "2005.11401"
+  },
+  {
+    "id": "q02",
+    "question": "What do the reflection tokens in Self-RAG do?",
+    "reference": "Self-RAG trains a language model to generate special reflection tokens: a Retrieve token that decides whether retrieval is needed on demand, and critique tokens (such as IsRel, IsSup and IsUse) that assess whether retrieved passages are relevant, whether the output is supported by them, and how useful the response is.",
+    "source_arxiv_id": "2310.11511"
+  },
+  {
+    "id": "q03",
+    "question": "What problem does Corrective Retrieval Augmented Generation (CRAG) address and how?",
+    "reference": "CRAG addresses the failure of RAG when the retriever returns inaccurate or irrelevant documents. A lightweight retrieval evaluator scores document quality and triggers one of three actions (correct, incorrect, ambiguous), uses large-scale web search to augment or replace poor retrieval, and applies a decompose-then-recompose algorithm to filter out irrelevant content.",
+    "source_arxiv_id": "2401.15884"
+  },
+  {
+    "id": "q04",
+    "question": "What does the 'Lost in the Middle' paper find about how language models use long contexts?",
+    "reference": "Performance is typically highest when the relevant information appears at the beginning or end of the input context and degrades significantly when the model must use information in the middle of a long context, giving a U-shaped performance curve.",
+    "source_arxiv_id": "2307.03172"
+  },
+  {
+    "id": "q05",
+    "question": "How does HyDE (Hypothetical Document Embeddings) perform dense retrieval without relevance labels?",
+    "reference": "HyDE asks an instruction-following language model to generate a hypothetical document that answers the query, then encodes that document with an unsupervised contrastively trained encoder (Contriever) and retrieves real documents near it in embedding space; the encoder's bottleneck filters out hallucinated details.",
+    "source_arxiv_id": "2212.10496"
+  },
+  {
+    "id": "q06",
+    "question": "Which evaluation dimensions does the original RAGAS paper propose for RAG pipelines?",
+    "reference": "RAGAS proposes reference-free metrics for RAG evaluation: faithfulness (the answer is grounded in the retrieved context), answer relevance (the answer addresses the question), and context relevance (the retrieved context is focused and contains little irrelevant information).",
+    "source_arxiv_id": "2309.15217"
+  },
+  {
+    "id": "q07",
+    "question": "What is the core idea of ReAct?",
+    "reference": "ReAct prompts language models to interleave reasoning traces and task-specific actions. Reasoning helps the model induce, track and update action plans and handle exceptions, while actions let it query external sources such as a Wikipedia API, which reduces hallucination and error propagation compared with chain-of-thought alone.",
+    "source_arxiv_id": "2210.03629"
+  },
+  {
+    "id": "q08",
+    "question": "How does Toolformer learn to use tools?",
+    "reference": "Toolformer is trained in a self-supervised way to decide which APIs to call, when to call them, what arguments to pass and how to incorporate results. It samples candidate API calls and keeps those that reduce the language modeling loss on future tokens; tools include a calculator, question answering system, search engines, a translation system and a calendar.",
+    "source_arxiv_id": "2302.04761"
+  },
+  {
+    "id": "q09",
+    "question": "How does Reflexion improve language agents without updating model weights?",
+    "reference": "Reflexion agents verbally reflect on task feedback signals and store the reflective text in an episodic memory buffer, which conditions the agent's decisions in later trials. This reinforcement through language, rather than weight updates, improved results, for example 91% pass@1 on HumanEval compared with 80% for GPT-4.",
+    "source_arxiv_id": "2303.11366"
+  },
+  {
+    "id": "q10",
+    "question": "What does chain-of-thought prompting show about reasoning in large language models?",
+    "reference": "Providing a few exemplars that contain intermediate reasoning steps (a chain of thought) significantly improves the reasoning ability of sufficiently large language models; for example PaLM 540B with eight chain-of-thought exemplars reached state-of-the-art accuracy on GSM8K math word problems.",
+    "source_arxiv_id": "2201.11903"
+  },
+  {
+    "id": "q11",
+    "question": "How does Tree of Thoughts generalize chain-of-thought prompting, and what result does it report on the Game of 24?",
+    "reference": "Tree of Thoughts lets the model explore multiple reasoning paths over coherent text units called thoughts, self-evaluate choices, and use lookahead and backtracking with search. On the Game of 24, GPT-4 with chain-of-thought solved 4% of tasks while Tree of Thoughts solved 74%.",
+    "source_arxiv_id": "2305.10601"
+  },
+  {
+    "id": "q12",
+    "question": "What is self-consistency decoding?",
+    "reference": "Self-consistency replaces greedy decoding in chain-of-thought prompting: it samples a diverse set of reasoning paths and then selects the most consistent final answer by marginalizing out the reasoning paths, effectively a majority vote over sampled answers.",
+    "source_arxiv_id": "2203.11171"
+  },
+  {
+    "id": "q13",
+    "question": "What is AutoGen?",
+    "reference": "AutoGen is an open-source framework for building LLM applications from multiple customizable, conversable agents that cooperate by conversing with each other to solve tasks; agents can combine LLMs, human input and tools, and behavior is defined through conversation programming.",
+    "source_arxiv_id": "2308.08155"
+  },
+  {
+    "id": "q14",
+    "question": "How does MetaGPT organize multi-agent collaboration?",
+    "reference": "MetaGPT encodes human standardized operating procedures (SOPs) into prompt sequences and assigns agents specialized roles such as product manager, architect, project manager and engineer in an assembly-line workflow, using structured outputs such as documents and diagrams to reduce cascading hallucinations.",
+    "source_arxiv_id": "2308.00352"
+  },
+  {
+    "id": "q15",
+    "question": "What are the main components of the Generative Agents architecture?",
+    "reference": "The Generative Agents architecture has a memory stream that records experiences in natural language, a reflection mechanism that synthesizes memories into higher-level inferences, and planning that translates conclusions and the environment into action; it was demonstrated with 25 agents in a Smallville sandbox.",
+    "source_arxiv_id": "2304.03442"
+  },
+  {
+    "id": "q16",
+    "question": "How does MemGPT manage limited context windows?",
+    "reference": "MemGPT uses virtual context management inspired by hierarchical memory in operating systems: it moves information between a fast main context and slower external storage so the LLM appears to have a much larger context window, and it uses interrupts to manage control flow.",
+    "source_arxiv_id": "2310.08560"
+  },
+  {
+    "id": "q17",
+    "question": "What architecture does 'Attention Is All You Need' propose, and what translation result does it report?",
+    "reference": "It proposes the Transformer, a sequence transduction model based solely on attention mechanisms (multi-head self-attention in an encoder-decoder structure) that dispenses with recurrence and convolutions, achieving 28.4 BLEU on the WMT 2014 English-to-German translation task.",
+    "source_arxiv_id": "1706.03762"
+  },
+  {
+    "id": "q18",
+    "question": "How does Dense Passage Retrieval (DPR) work and how does it compare to BM25?",
+    "reference": "DPR uses a dual-encoder framework with separate BERT encoders for questions and passages, trained to embed them in the same dense vector space from a small number of question-passage pairs; it outperforms a strong Lucene BM25 system by 9-19% absolute in top-20 passage retrieval accuracy.",
+    "source_arxiv_id": "2004.04906"
+  },
+  {
+    "id": "q19",
+    "question": "What is SWE-bench and how well did models perform on it?",
+    "reference": "SWE-bench is a benchmark of 2,294 real-world software engineering tasks drawn from GitHub issues and pull requests across 12 popular Python repositories; a model must edit the codebase to resolve the issue. The best model evaluated, Claude 2, resolved only 1.96% of issues.",
+    "source_arxiv_id": "2310.06770"
+  },
+  {
+    "id": "q20",
+    "question": "How does GraphRAG answer global questions over a corpus?",
+    "reference": "GraphRAG builds an entity knowledge graph from the source documents, uses community detection to group closely related entities and pre-generates summaries for each community; at query time it generates partial answers from the community summaries and combines them into a final answer, targeting global sensemaking questions.",
+    "source_arxiv_id": "2404.16130"
+  },
+  {
+    "id": "q21",
+    "question": "What does AgentBench evaluate?",
+    "reference": "AgentBench is a multi-dimensional benchmark with eight distinct environments that evaluates the reasoning and decision-making of LLMs as agents in multi-turn, open-ended settings, and it found a significant performance gap between commercial API-based models and open-source models.",
+    "source_arxiv_id": "2308.03688"
+  },
+  {
+    "id": "q22",
+    "question": "What did InstructGPT show about aligning language models with human feedback?",
+    "reference": "InstructGPT fine-tunes GPT-3 with supervised learning on human demonstrations followed by reinforcement learning from human feedback; outputs from the 1.3B parameter InstructGPT model were preferred by humans over outputs from the 175B GPT-3 despite having 100x fewer parameters.",
+    "source_arxiv_id": "2203.02155"
+  },
+  {
+    "id": "q23",
+    "question": "How does RAPTOR build its retrieval structure?",
+    "reference": "RAPTOR recursively embeds, clusters and summarizes chunks of text to construct a tree from the bottom up, so that at inference time retrieval can draw on summaries at different levels of abstraction; combined with GPT-4 it improved accuracy on the QuALITY benchmark by 20% in absolute terms.",
+    "source_arxiv_id": "2401.18059"
+  },
+  {
+    "id": "q24",
+    "question": "How does FLARE (Active Retrieval Augmented Generation) decide when to retrieve?",
+    "reference": "FLARE iteratively generates a temporary next sentence to anticipate upcoming content; if the sentence contains low-probability tokens it uses that sentence as a query to retrieve documents and regenerates the sentence, so retrieval happens actively only when the model is uncertain.",
+    "source_arxiv_id": "2305.06983"
+  }
+]
