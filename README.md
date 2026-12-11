@@ -8,6 +8,12 @@ citations. Deployed on Google Cloud Run.
 
 Originally developed as a CSCI 599 project.
 
+## Live demo
+
+Try the deployed application: **[Open Agentic RAG Router](https://multi-agent-rag-ubxbemmgia-uw.a.run.app/)**
+
+The service runs on Google Cloud Run. Initial responses may take longer if the instance or model provider is cold.
+
 * Architecture, state schema, routing table, RAG design: [`docs/architecture.md`](docs/architecture.md)
 * Evaluation (RAGAS, latency, cost): [`docs/evaluation.md`](docs/evaluation.md)
 * Process log: [`PROCESS_LOG.md`](PROCESS_LOG.md)
@@ -123,4 +129,3 @@ tests/                      pytest suite with fake LLMs
 * Cost numbers use the rates dated in `docs/evaluation.md`. The NVIDIA trial endpoint bills $0; a planning rate above Gemini Flash keeps cheap tasks on Gemini.
 * Each provider attempt is limited to 20 seconds, workers to 60 seconds, and the finalizer to 45 seconds. If Gemini is unavailable or slow, the router records a `provider_failure` event and tries NVIDIA instead of leaving the stream unfinished.
 * The deployed service keeps one warm instance for grading reliability. Representative post-deployment turns completed in 35-46 seconds; provider availability still affects TTFT because the graph makes several real LLM and tool calls.
-* Live service: https://multi-agent-rag-ubxbemmgia-uw.a.run.app (Cloud Run, `us-west1`; revision `multi-agent-rag-00002-ztl`).
